@@ -259,6 +259,11 @@ client.on('interactionCreate', async (interaction) => {
   });
 });
 
-client.login(token).catch((err) => {
+if (!process.env.DISCORD_TOKEN) {
+  console.error('❌ DISCORD_TOKEN manquant, bot non démarré');
+  process.exit(0);
+}
+
+client.login(process.env.DISCORD_TOKEN).catch((err) => {
   console.error('❌ Échec connexion bot Discord:', err);
 });

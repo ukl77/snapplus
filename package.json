@@ -2,9 +2,10 @@
   "name": "snp-shop",
   "version": "1.0.0",
   "description": "SNP SHOP avec bot Discord",
-  "main": "bot.js",
+  "main": "server.js",
   "scripts": {
-    "start": "concurrently \"node server.js\" \"node bot.js\"",
+    "start": "node server.js",
+    "bot": "node bot.js",
     "dev": "concurrently \"node server.js\" \"node bot.js\""
   },
   "dependencies": {
