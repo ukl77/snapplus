@@ -146,12 +146,16 @@ setInterval(() => {
   });
 }, 30000);
 
-server.listen(process.env.PORT || 3000, () => {
+server.listen(process.env.PORT || 3000, '0.0.0.0', () => {
   console.log(`🌐 Serveur démarré sur le port ${process.env.PORT || 3000}`);
   // Lance le bot dans le même process si le token est présent
   if (process.env.DISCORD_TOKEN) {
-    require('./bot.js');
-    console.log('🤖 Bot Discord démarré');
+    try {
+      require('./bot.js');
+      console.log('🤖 Bot Discord démarré');
+    } catch(e) {
+      console.error('❌ Erreur bot:', e.message);
+    }
   } else {
     console.warn('⚠️  DISCORD_TOKEN manquant — bot non démarré');
   }
