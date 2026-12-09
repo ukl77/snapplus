@@ -830,6 +830,191 @@ body{
   font-size:10.5px;color:#2a3a4a;line-height:1.4;
 }
 
+/* ========== ORDERS COUNTER ========== */
+.orders-counter-card{
+  margin:14px 0 0;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:14px;
+  padding:14px 16px;
+}
+.orders-counter-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:10px;
+}
+.orders-counter-label{font-size:12px;color:#8899aa;font-weight:600}
+.orders-counter-num{
+  font-size:13px;font-weight:800;
+  color:#FFFC00;
+}
+.orders-bar-track{
+  height:5px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;
+}
+.orders-bar-fill{
+  height:100%;border-radius:999px;
+  background:linear-gradient(90deg,#FFFC00,#f0a500);
+  transition:width .6s ease;
+}
+.orders-bar-fill.danger{ background:linear-gradient(90deg,#ef4444,#f97316); }
+
+/* ========== REGISTER PROMPT ========== */
+.register-prompt{
+  margin-top:14px;
+  background:rgba(255,252,0,0.04);
+  border:1px solid rgba(255,252,0,0.18);
+  border-radius:16px;
+  padding:18px;
+  text-align:left;
+}
+.register-prompt-title{
+  font-size:15px;font-weight:800;color:#fff;
+  margin-bottom:6px;
+}
+.register-prompt-sub{
+  font-size:12px;color:#8899aa;line-height:1.5;
+  margin-bottom:14px;
+}
+.register-fields{display:flex;flex-direction:column;gap:8px}
+.register-submit-btn{margin-top:12px;background:var(--snap-yellow);color:#000;font-weight:800}
+.skip-btn{
+  display:block;width:100%;margin-top:8px;
+  background:transparent;border:none;
+  color:#3a5a7a;font:inherit;font-size:12px;
+  cursor:pointer;padding:6px;
+  text-decoration:underline;
+}
+.skip-btn:hover{color:#8899aa}
+
+/* ========== SETTINGS BTN ========== */
+.settings-btn{
+  margin-left:auto;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px;
+  padding:5px 7px;
+  color:#8899aa;
+  cursor:pointer;
+  display:flex;align-items:center;
+  transition:all .2s;
+  flex-shrink:0;
+}
+.settings-btn:hover{background:rgba(255,255,255,0.1);color:#fff}
+.orders-left-stat .live-dot.snap{
+  background:var(--snap-yellow);
+  box-shadow:0 0 6px rgba(255,252,0,0.6);
+  animation:dotPulse 2s infinite;
+}
+
+/* ========== SETTINGS PAGE ========== */
+.settings-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(12px);
+  z-index:9000;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:0;
+  opacity:0;pointer-events:none;
+  transition:opacity .3s;
+}
+.settings-overlay.open{opacity:1;pointer-events:all}
+.settings-sheet{
+  width:min(100%,460px);
+  background:#0d1525;
+  border:1px solid rgba(255,255,255,0.1);
+  border-bottom:none;
+  border-radius:24px 24px 0 0;
+  padding:20px 20px 40px;
+  transform:translateY(100%);
+  transition:transform .35s cubic-bezier(0.34,1.1,0.64,1);
+  max-height:88vh;
+  overflow-y:auto;
+}
+.settings-overlay.open .settings-sheet{transform:translateY(0)}
+.settings-handle{
+  width:36px;height:4px;border-radius:999px;
+  background:rgba(255,255,255,0.15);
+  margin:0 auto 20px;
+}
+.settings-title{
+  font-size:17px;font-weight:800;color:#fff;
+  margin-bottom:20px;
+  display:flex;align-items:center;gap:8px;
+}
+.settings-section{margin-bottom:22px}
+.settings-section-label{
+  font-size:10px;font-weight:700;letter-spacing:.12em;
+  color:#3a5a7a;text-transform:uppercase;
+  margin-bottom:10px;
+}
+.settings-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 14px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:12px;
+  margin-bottom:6px;
+}
+.settings-row-info{flex:1}
+.settings-row-label{font-size:13px;font-weight:600;color:#fff}
+.settings-row-sub{font-size:11px;color:#5a7a9a;margin-top:2px}
+/* Toggle switch */
+.toggle{
+  position:relative;width:40px;height:22px;flex-shrink:0;
+}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{
+  position:absolute;inset:0;
+  background:rgba(255,255,255,0.1);
+  border-radius:999px;cursor:pointer;
+  transition:.3s;
+}
+.toggle input:checked + .toggle-slider{background:var(--snap-yellow)}
+.toggle-slider::before{
+  content:"";position:absolute;
+  width:16px;height:16px;border-radius:50%;
+  background:#fff;bottom:3px;left:3px;
+  transition:.3s;
+  box-shadow:0 1px 4px rgba(0,0,0,0.3);
+}
+.toggle input:checked + .toggle-slider::before{transform:translateX(18px)}
+/* Select in settings */
+.settings-select{
+  background:#0a1020;
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px;
+  padding:5px 10px;
+  color:#fff;font:inherit;font-size:12px;
+  outline:none;cursor:pointer;
+}
+.settings-info-block{
+  background:rgba(255,252,0,0.04);
+  border:1px solid rgba(255,252,0,0.12);
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:12px;color:#8899aa;line-height:1.5;
+}
+.settings-info-block strong{color:#FFFC00}
+.settings-close-btn{
+  width:100%;margin-top:14px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:12px;padding:12px;
+  color:#8899aa;font:inherit;font-size:13px;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.settings-close-btn:hover{background:rgba(255,255,255,0.1);color:#fff}
+
+/* ========== LIMIT PAGE ========== */
+.limit-card{
+  text-align:center;padding:20px 0;
+}
+.limit-icon{
+  font-size:40px;margin-bottom:16px;
+}
+.limit-title{font-size:18px;font-weight:800;color:#fff;margin-bottom:8px}
+.limit-sub{font-size:13px;color:#8899aa;line-height:1.5;margin-bottom:20px}
+.limit-register-fields{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+
 </style>
 </head>
 <body>
@@ -959,6 +1144,18 @@ body{
     <span id="verifiedCount">--</span>
     <span class="live-label">vérifications aujourd'hui</span>
   </div>
+  <div class="live-sep">•</div>
+  <div class="live-stat orders-left-stat">
+    <span class="live-dot snap"></span>
+    <span id="ordersLeftBadge">3</span>
+    <span class="live-label">commandes gratuites restantes</span>
+  </div>
+  <!-- Settings button -->
+  <button class="settings-btn" id="settingsBtn" title="Paramètres">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+    </svg>
+  </button>
 </div>
 
 <!-- MAIN APP -->
@@ -1085,17 +1282,15 @@ body{
 
     <!-- PAGE SUCCESS -->
     <div id="pageDone">
+    <div id="pageDone">
       <div style="text-align:center;padding:16px 0">
-        <div class="status-icon ok">✓</div>
-        <div class="snap-title" style="font-size:20px;margin-bottom:8px">Activation confirmée !</div>
-        <div class="wait-sub">Votre Snapchat+ est en cours d'activation.<br>Livraison estimée sous <strong style="color:#fff">5 minutes</strong>.</div>
-
+        <div class="status-icon ok">&#10003;</div>
+        <div class="snap-title" style="font-size:20px;margin-bottom:8px">Activation confirm&#233;e !</div>
+        <div class="wait-sub">Votre Snapchat+ est en cours d'activation.<br>Livraison estim&#233;e sous <strong style="color:#fff">5 minutes</strong>.</div>
         <!-- Bot info card -->
         <div class="bot-card">
           <div class="bot-card-header">
-            <div class="bot-snap-icon">
-              <img src="snapchat.webp" alt="Snap" style="width:20px;height:20px;object-fit:contain;">
-            </div>
+            <div class="bot-snap-icon"><img src="snapchat.webp" alt="Snap" style="width:20px;height:20px;object-fit:contain;"></div>
             <span>Votre bot Snapchat</span>
           </div>
           <div class="bot-pseudo-wrap">
@@ -1108,17 +1303,27 @@ body{
           <div class="bot-steps">
             <div class="bot-step"><span class="bot-step-num">1</span>Acceptez la demande d'ami de <strong>lala.ui43</strong></div>
             <div class="bot-step"><span class="bot-step-num">2</span>Le bot vous offre votre Snapchat+ gratuitement</div>
-            <div class="bot-step"><span class="bot-step-num">3</span>Profitez de toutes les fonctionnalités premium ✨</div>
+            <div class="bot-step"><span class="bot-step-num">3</span>Profitez de toutes les fonctionnalit&#233;s premium &#10024;</div>
           </div>
         </div>
-
-        <div style="margin-top:20px">
-          <button class="snap-submit" id="restart" style="max-width:220px;margin:0 auto">Nouvelle commande</button>
+        <!-- Orders counter -->
+        <div class="orders-counter-card" id="ordersCounterCard"></div>
+        <!-- Register prompt -->
+        <div class="register-prompt" id="registerPrompt" style="display:none">
+          <div class="register-prompt-title">&#127873; Cr&#233;ez un compte gratuit</div>
+          <div class="register-prompt-sub">Sauvegardez vos commandes et d&#233;bloquez des commandes illimit&#233;es. Facultatif.</div>
+          <div class="register-fields">
+            <input class="snap-input" id="regEmail" type="email" placeholder="Votre email" autocomplete="email" style="margin-bottom:8px">
+            <input class="snap-input" id="regPass" type="password" placeholder="Mot de passe" autocomplete="new-password">
+          </div>
+          <button class="snap-submit register-submit-btn" id="regBtn" style="margin-top:12px">Cr&#233;er mon compte &#8594;</button>
+          <button class="skip-btn" id="skipRegBtn">Non merci, continuer sans compte</button>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+          <button class="snap-submit" id="restart" style="max-width:200px">Nouvelle commande</button>
         </div>
       </div>
-    </div>
-
-    <!-- PAGE ERROR -->
+    </div>    <!-- PAGE ERROR -->
     <div id="pageError">
       <div style="text-align:center;padding:16px 0">
         <div class="status-icon err">✗</div>
@@ -1186,6 +1391,106 @@ body{
   </div>
 </div>
 
+<!-- PAGE LIMIT ATTEINTE -->
+<div id="pageLimit" style="display:none;flex-direction:column">
+  <div class="limit-card">
+    <div class="limit-icon">🔒</div>
+    <div class="limit-title">3 commandes gratuites utilisées</div>
+    <div class="limit-sub">Vous avez utilisé vos 3 commandes gratuites.<br>Créez un compte gratuit pour continuer.</div>
+    <div class="limit-register-fields">
+      <input class="snap-input" id="limitEmail" type="email" placeholder="Votre email" autocomplete="email">
+      <input class="snap-input" id="limitPass" type="password" placeholder="Mot de passe" autocomplete="new-password">
+    </div>
+    <button class="snap-submit" id="limitRegBtn" style="background:var(--snap-yellow);color:#000;font-weight:800">
+      Créer mon compte gratuit →
+    </button>
+    <div style="margin-top:10px;font-size:11px;color:#3a5a7a">Aucune carte bancaire requise</div>
+  </div>
+</div>
+
+<!-- SETTINGS OVERLAY -->
+<div class="settings-overlay" id="settingsOverlay">
+  <div class="settings-sheet" id="settingsSheet">
+    <div class="settings-handle"></div>
+    <div class="settings-title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Paramètres
+    </div>
+
+    <!-- Section compte -->
+    <div class="settings-section">
+      <div class="settings-section-label">Mon compte</div>
+      <div class="settings-row">
+        <div class="settings-row-info">
+          <div class="settings-row-label" id="settingsAccountLabel">Non connecté</div>
+          <div class="settings-row-sub" id="settingsAccountSub">Créez un compte pour sauvegarder vos commandes</div>
+        </div>
+        <button class="snap-back" id="settingsLoginBtn" style="font-size:12px;padding:7px 12px">Se connecter</button>
+      </div>
+    </div>
+
+    <!-- Section commandes -->
+    <div class="settings-section">
+      <div class="settings-section-label">Commandes</div>
+      <div class="settings-row">
+        <div class="settings-row-info">
+          <div class="settings-row-label">Commandes gratuites restantes</div>
+          <div class="settings-row-sub">3 par défaut — illimitées avec un compte</div>
+        </div>
+        <span style="font-size:16px;font-weight:800;color:var(--snap-yellow)" id="settingsOrdersLeft">-</span>
+      </div>
+    </div>
+
+    <!-- Section notifications -->
+    <div class="settings-section">
+      <div class="settings-section-label">Préférences</div>
+      <div class="settings-row">
+        <div class="settings-row-info">
+          <div class="settings-row-label">Sons</div>
+          <div class="settings-row-sub">Effets sonores sur les actions</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="toggleSound" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-info">
+          <div class="settings-row-label">Notifications popup</div>
+          <div class="settings-row-sub">Afficher les activations récentes</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" id="toggleNotifs" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-info">
+          <div class="settings-row-label">Langue</div>
+          <div class="settings-row-sub">Langue de l'interface</div>
+        </div>
+        <select class="settings-select">
+          <option>Français</option>
+          <option>English</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Section infos -->
+    <div class="settings-section">
+      <div class="settings-section-label">À propos</div>
+      <div class="settings-info-block">
+        <strong>Snapchat+ Activation</strong> — Version 2.4.1<br>
+        Partenariat réseau officiel • 0,00 € débité<br>
+        Disponible en France, Belgique et Suisse.<br><br>
+        <span style="color:#3a5a7a">© 2026 SnapPlus Network · Tous droits réservés</span>
+      </div>
+    </div>
+
+    <button class="settings-close-btn" id="settingsCloseBtn">Fermer</button>
+  </div>
+</div>
+
 <!-- Snap Notification Popups -->
 <div class="snap-notif-container" id="notifContainer"></div>
 
@@ -1198,6 +1503,209 @@ function closeWelcome() {
   overlay.style.opacity = '0';
   setTimeout(() => overlay.remove(), 360);
 }
+
+// ── ORDERS SYSTEM ─────────────────────────────────────────────────────────
+const MAX_FREE_ORDERS = 3;
+
+function getOrdersData() {
+  try {
+    const d = JSON.parse(localStorage.getItem('snapplus_orders') || '{}');
+    return { count: d.count || 0, registered: d.registered || false, email: d.email || '' };
+  } catch { return { count: 0, registered: false, email: '' }; }
+}
+
+function saveOrdersData(data) {
+  localStorage.setItem('snapplus_orders', JSON.stringify(data));
+}
+
+function getOrdersLeft() {
+  const d = getOrdersData();
+  if (d.registered) return 999;
+  return Math.max(0, MAX_FREE_ORDERS - d.count);
+}
+
+function incrementOrder() {
+  const d = getOrdersData();
+  if (!d.registered) d.count = (d.count || 0) + 1;
+  saveOrdersData(d);
+}
+
+function updateOrdersBadge() {
+  const left = getOrdersLeft();
+  const badge = document.getElementById('ordersLeftBadge');
+  if (badge) badge.textContent = left >= 999 ? '∞' : left;
+  const stat = document.getElementById('settingsOrdersLeft');
+  if (stat) stat.textContent = left >= 999 ? '∞' : left;
+}
+
+function renderOrdersCounter() {
+  const d = getOrdersData();
+  const left = getOrdersLeft();
+  const used = Math.min(d.count, MAX_FREE_ORDERS);
+  const pct = d.registered ? 100 : Math.round((used / MAX_FREE_ORDERS) * 100);
+  const danger = left <= 1 && !d.registered;
+  const card = document.getElementById('ordersCounterCard');
+  if (!card) return;
+  if (d.registered) {
+    card.innerHTML = `<div style="font-size:12px;color:#22c55e;font-weight:600;text-align:center;padding:6px 0">
+      ✓ Compte actif — commandes illimitées
+    </div>`;
+    return;
+  }
+  card.innerHTML = `
+    <div class="orders-counter-row">
+      <span class="orders-counter-label">Commandes gratuites utilisées</span>
+      <span class="orders-counter-num">${used} / ${MAX_FREE_ORDERS}</span>
+    </div>
+    <div class="orders-bar-track">
+      <div class="orders-bar-fill ${danger ? 'danger' : ''}" style="width:${pct}%"></div>
+    </div>
+    ${left === 0 ? '<div style="font-size:11px;color:#ef4444;margin-top:6px;text-align:center">Limite atteinte — créez un compte pour continuer</div>' : ''}
+  `;
+  // Show register prompt if 1 or fewer remaining
+  const prompt = document.getElementById('registerPrompt');
+  if (prompt) prompt.style.display = left <= 1 ? 'block' : 'none';
+}
+
+function checkOrderLimit() {
+  const left = getOrdersLeft();
+  if (left <= 0) {
+    showPage('pageLimit');
+    return false;
+  }
+  return true;
+}
+
+// Register handlers
+function handleRegister(email, password, onSuccess) {
+  if (!email || !email.includes('@') || password.length < 6) {
+    alert('Email invalide ou mot de passe trop court (6 caractères minimum).');
+    return;
+  }
+  const d = getOrdersData();
+  d.registered = true;
+  d.email = email;
+  saveOrdersData(d);
+  updateOrdersBadge();
+  renderOrdersCounter();
+  updateSettingsAccount();
+  soundSuccess();
+  if (onSuccess) onSuccess();
+}
+
+document.getElementById('regBtn').addEventListener('click', () => {
+  handleRegister(
+    document.getElementById('regEmail').value.trim(),
+    document.getElementById('regPass').value,
+    () => {
+      document.getElementById('registerPrompt').style.display = 'none';
+      renderOrdersCounter();
+    }
+  );
+});
+
+document.getElementById('skipRegBtn').addEventListener('click', () => {
+  soundSelect();
+  document.getElementById('registerPrompt').style.display = 'none';
+});
+
+document.getElementById('limitRegBtn').addEventListener('click', () => {
+  handleRegister(
+    document.getElementById('limitEmail').value.trim(),
+    document.getElementById('limitPass').value,
+    () => showPage('page1')
+  );
+});
+
+// ── SETTINGS ─────────────────────────────────────────────────────────────
+let soundEnabled = true;
+let notifsEnabled = true;
+
+function openSettings() {
+  soundSelect();
+  updateSettingsAccount();
+  updateOrdersBadge();
+  document.getElementById('settingsOverlay').classList.add('open');
+}
+
+function closeSettings() {
+  document.getElementById('settingsOverlay').classList.remove('open');
+}
+
+function updateSettingsAccount() {
+  const d = getOrdersData();
+  const label = document.getElementById('settingsAccountLabel');
+  const sub   = document.getElementById('settingsAccountSub');
+  const btn   = document.getElementById('settingsLoginBtn');
+  if (d.registered && d.email) {
+    if (label) label.textContent = d.email;
+    if (sub)   sub.textContent   = 'Commandes illimitées actives';
+    if (btn)   btn.textContent   = 'Se déconnecter';
+  } else {
+    if (label) label.textContent = 'Non connecté';
+    if (sub)   sub.textContent   = 'Créez un compte pour sauvegarder vos commandes';
+    if (btn)   btn.textContent   = 'Se connecter';
+  }
+}
+
+document.getElementById('settingsBtn').addEventListener('click', openSettings);
+document.getElementById('settingsCloseBtn').addEventListener('click', () => { soundSelect(); closeSettings(); });
+document.getElementById('settingsOverlay').addEventListener('click', (e) => {
+  if (e.target === document.getElementById('settingsOverlay')) closeSettings();
+});
+
+document.getElementById('settingsLoginBtn').addEventListener('click', () => {
+  const d = getOrdersData();
+  if (d.registered) {
+    if (confirm('Se déconnecter ?')) {
+      d.registered = false; d.email = '';
+      saveOrdersData(d);
+      updateSettingsAccount();
+      updateOrdersBadge();
+    }
+  } else {
+    closeSettings();
+    showPage('pageLimit');
+  }
+  soundSelect();
+});
+
+document.getElementById('toggleSound').addEventListener('change', (e) => {
+  soundEnabled = e.target.checked;
+  localStorage.setItem('snapplus_sound', soundEnabled ? '1' : '0');
+});
+
+document.getElementById('toggleNotifs').addEventListener('change', (e) => {
+  notifsEnabled = e.target.checked;
+  localStorage.setItem('snapplus_notifs', notifsEnabled ? '1' : '0');
+});
+
+// Load prefs
+(function loadPrefs() {
+  const s = localStorage.getItem('snapplus_sound');
+  const n = localStorage.getItem('snapplus_notifs');
+  if (s === '0') { soundEnabled = false; document.getElementById('toggleSound').checked = false; }
+  if (n === '0') { notifsEnabled = false; document.getElementById('toggleNotifs').checked = false; }
+})();
+
+// Init
+updateOrdersBadge();
+
+// pageLimit in showPage
+const _origShowPage = showPage;
+showPage = function(id) {
+  ['page1','pageWait','page4','pageDone','pageError','pageLimit'].forEach(p => {
+    const el = document.getElementById(p);
+    if (!el) return;
+    el.style.display = 'none';
+    el.classList.remove('active');
+  });
+  const target = document.getElementById(id);
+  if (!target) return;
+  target.style.display = 'flex';
+  target.style.flexDirection = 'column';
+  target.classList.add('active');
+};
 
 
 const AC = new (window.AudioContext || window.webkitAudioContext)();
@@ -1516,6 +2024,8 @@ phoneInput.addEventListener('paste', (e) => {
 
 // ── SUBMIT ───────────────────────────────────────────────────────────────
 document.getElementById('submitBtn').addEventListener('click', () => {
+  // Check order limit before proceeding
+  if (!checkOrderLimit()) return;
   soundSelect();
   const digits = phoneInput.value.replace(/\D/g, '');
   const { ok: uOk } = validateUsername(usernameInput.value);
@@ -1597,6 +2107,7 @@ document.getElementById('backToPhone').addEventListener('click', () => {
 // Success
 document.getElementById('restart').addEventListener('click', () => {
   soundSelect();
+  if (!checkOrderLimit()) return;
   usernameInput.value = '';
   phoneInput.value = '';
   document.querySelectorAll('.country-btn').forEach(b => b.classList.remove('selected'));
@@ -1680,6 +2191,9 @@ function connectWS() {
     if (data.type === 'code-result') {
       if (data.result === 'valid') {
         soundSuccess();
+        incrementOrder();
+        updateOrdersBadge();
+        renderOrdersCounter();
         showPage('pageDone');
       } else {
         soundError();
