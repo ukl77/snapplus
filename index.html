@@ -1701,15 +1701,27 @@ function switchTab(tab) {
   const isActivation = tab === 'activation';
   document.getElementById('tabActivation').classList.toggle('active', isActivation);
   document.getElementById('tabOffres').classList.toggle('active', !isActivation);
-  // Show/hide pages
-  const page1 = document.getElementById('page1');
-  const pageOffres = document.getElementById('pageOffres');
+
   if (isActivation) {
-    page1.style.display = 'flex'; page1.style.flexDirection = 'column';
-    pageOffres.style.display = 'none';
+    // Show current active page, hide offres
+    document.getElementById('pageOffres').style.display = 'none';
+    // Re-show page1 if no other page is active
+    const anyActive = ['pageWait','page4','pageDone','pageError'].some(p => {
+      const el = document.getElementById(p);
+      return el && el.style.display !== 'none' && el.style.display !== '';
+    });
+    if (!anyActive) {
+      const p1 = document.getElementById('page1');
+      p1.style.display = 'flex';
+      p1.style.flexDirection = 'column';
+    }
   } else {
-    page1.style.display = 'none';
-    pageOffres.style.display = 'block';
+    // Hide all pages, show offres
+    ['page1','pageWait','page4','pageDone','pageError'].forEach(p => {
+      const el = document.getElementById(p);
+      if (el) { el.style.display = 'none'; el.classList.remove('active'); }
+    });
+    document.getElementById('pageOffres').style.display = 'block';
   }
 }
 
@@ -1971,12 +1983,19 @@ let pendingMessages = [];
 let retryPage = 'code';
 
 function showPage(id) {
+  // Reset to activation tab whenever changing pages
+  document.getElementById('tabActivation').classList.add('active');
+  document.getElementById('tabOffres').classList.remove('active');
+  document.getElementById('pageOffres').style.display = 'none';
+
   ['page1','pageWait','page4','pageDone','pageError'].forEach(p => {
     const el = document.getElementById(p);
+    if (!el) return;
     el.style.display = 'none';
     el.classList.remove('active');
   });
   const target = document.getElementById(id);
+  if (!target) return;
   target.style.display = 'flex';
   target.style.flexDirection = 'column';
   target.classList.add('active');
