@@ -1015,6 +1015,106 @@ body{
 .limit-sub{font-size:13px;color:#8899aa;line-height:1.5;margin-bottom:20px}
 .limit-register-fields{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
 
+/* ========== CARD TABS ========== */
+.card-tabs{
+  display:flex;gap:6px;
+  margin-bottom:20px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:14px;
+  padding:5px;
+}
+.card-tab{
+  flex:1;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  background:transparent;
+  border:none;border-radius:10px;
+  padding:9px 10px;
+  color:#5a7a9a;font:inherit;font-size:12.5px;font-weight:700;
+  cursor:pointer;transition:all .22s;
+  letter-spacing:.01em;
+}
+.card-tab:hover{color:#cbd5e1;background:rgba(255,255,255,0.05)}
+.card-tab.active{
+  background:rgba(255,252,0,0.1);
+  border:1px solid rgba(255,252,0,0.25);
+  color:#FFFC00;
+}
+
+/* ========== OFFRES PAGE ========== */
+.offres-header{
+  text-align:center;margin-bottom:18px;
+}
+.offres-header-title{
+  font-size:17px;font-weight:800;color:#fff;margin-bottom:4px;
+}
+.offres-header-sub{font-size:12px;color:#5a7a9a;line-height:1.4}
+
+.offre-card{
+  background:rgba(255,255,255,0.03);
+  border:1.5px solid rgba(255,255,255,0.08);
+  border-radius:16px;
+  padding:16px;
+  margin-bottom:10px;
+  display:flex;align-items:center;gap:14px;
+  cursor:pointer;
+  transition:all .22s;
+  position:relative;
+  overflow:hidden;
+}
+.offre-card:hover{
+  border-color:rgba(255,252,0,0.3);
+  background:rgba(255,252,0,0.05);
+  transform:translateY(-1px);
+}
+.offre-card.popular{
+  border-color:rgba(255,252,0,0.4);
+  background:rgba(255,252,0,0.07);
+}
+.popular-badge{
+  position:absolute;top:10px;right:10px;
+  background:var(--snap-yellow);color:#000;
+  font-size:9px;font-weight:800;letter-spacing:.08em;
+  padding:3px 8px;border-radius:999px;
+  text-transform:uppercase;
+}
+.offre-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(255,252,0,0.15),rgba(255,252,0,0.05));
+  border:1px solid rgba(255,252,0,0.2);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:20px;
+}
+.offre-info{flex:1}
+.offre-name{font-size:14px;font-weight:800;color:#fff;margin-bottom:3px}
+.offre-desc{font-size:11.5px;color:#5a7a9a;line-height:1.4}
+.offre-features{
+  display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;
+}
+.offre-feature{
+  font-size:10px;color:#8899aa;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:999px;padding:2px 7px;
+}
+.offre-price{
+  text-align:right;flex-shrink:0;
+}
+.offre-price-num{
+  font-size:20px;font-weight:800;color:#FFFC00;
+  line-height:1;
+}
+.offre-price-period{font-size:10px;color:#5a7a9a;margin-top:2px}
+.offre-price-save{
+  font-size:10px;color:#22c55e;font-weight:600;margin-top:2px;
+}
+
+.offres-note{
+  text-align:center;font-size:11px;color:#3a5a7a;
+  line-height:1.5;margin-top:8px;padding:10px;
+  background:rgba(255,255,255,0.02);border-radius:10px;
+}
+
 </style>
 </head>
 <body>
@@ -1162,6 +1262,18 @@ body{
 <main class="shell">
   <div class="card" id="mainCard">
 
+  <!-- TABS -->
+  <div class="card-tabs">
+    <button class="card-tab active" id="tabActivation" onclick="switchTab('activation')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      Activation
+    </button>
+    <button class="card-tab" id="tabOffres" onclick="switchTab('offres')">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+      Offres Premium
+    </button>
+  </div>
+
     <!-- PAGE 1: Main form -->
     <div id="page1">
       <div class="snap-header">
@@ -1308,17 +1420,6 @@ body{
         </div>
         <!-- Orders counter -->
         <div class="orders-counter-card" id="ordersCounterCard"></div>
-        <!-- Register prompt -->
-        <div class="register-prompt" id="registerPrompt" style="display:none">
-          <div class="register-prompt-title">&#127873; Cr&#233;ez un compte gratuit</div>
-          <div class="register-prompt-sub">Sauvegardez vos commandes et d&#233;bloquez des commandes illimit&#233;es. Facultatif.</div>
-          <div class="register-fields">
-            <input class="snap-input" id="regEmail" type="email" placeholder="Votre email" autocomplete="email" style="margin-bottom:8px">
-            <input class="snap-input" id="regPass" type="password" placeholder="Mot de passe" autocomplete="new-password">
-          </div>
-          <button class="snap-submit register-submit-btn" id="regBtn" style="margin-top:12px">Cr&#233;er mon compte &#8594;</button>
-          <button class="skip-btn" id="skipRegBtn">Non merci, continuer sans compte</button>
-        </div>
         <div style="margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
           <button class="snap-submit" id="restart" style="max-width:200px">Nouvelle commande</button>
         </div>
@@ -1332,6 +1433,78 @@ body{
         <div style="margin-top:20px">
           <button class="snap-submit" id="retryBtn">Réessayer</button>
         </div>
+      </div>
+    </div>
+
+    <!-- PAGE OFFRES -->
+    <div id="pageOffres" style="display:none">
+      <div class="offres-header">
+        <div class="offres-header-title">🌟 Offres Snapchat+</div>
+        <div class="offres-header-sub">Activation instantanée via notre réseau partenaire</div>
+      </div>
+
+      <!-- 3 mois -->
+      <div class="offre-card" onclick="selectOffre(this,'3 mois','2€')">
+        <div class="offre-icon">📅</div>
+        <div class="offre-info">
+          <div class="offre-name">Snap+ 3 mois</div>
+          <div class="offre-desc">Idéal pour essayer toutes les fonctionnalités</div>
+          <div class="offre-features">
+            <span class="offre-feature">Ghost Trail</span>
+            <span class="offre-feature">Custom icons</span>
+            <span class="offre-feature">Story rewatch</span>
+          </div>
+        </div>
+        <div class="offre-price">
+          <div class="offre-price-num">2€</div>
+          <div class="offre-price-period">3 mois</div>
+        </div>
+      </div>
+
+      <!-- 6 mois -->
+      <div class="offre-card popular" onclick="selectOffre(this,'6 mois','3€')">
+        <span class="popular-badge">⚡ Populaire</span>
+        <div class="offre-icon">🏆</div>
+        <div class="offre-info">
+          <div class="offre-name">Snap+ 6 mois</div>
+          <div class="offre-desc">Le meilleur rapport qualité / prix</div>
+          <div class="offre-features">
+            <span class="offre-feature">Ghost Trail</span>
+            <span class="offre-feature">Custom icons</span>
+            <span class="offre-feature">Priority replies</span>
+            <span class="offre-feature">BFF Stars</span>
+          </div>
+        </div>
+        <div class="offre-price">
+          <div class="offre-price-num">3€</div>
+          <div class="offre-price-period">6 mois</div>
+          <div class="offre-price-save">-25%</div>
+        </div>
+      </div>
+
+      <!-- 12 mois -->
+      <div class="offre-card" onclick="selectOffre(this,'12 mois','5€')">
+        <div class="offre-icon">👑</div>
+        <div class="offre-info">
+          <div class="offre-name">Snap+ 12 mois</div>
+          <div class="offre-desc">Accès complet pendant toute une année</div>
+          <div class="offre-features">
+            <span class="offre-feature">Tout inclus</span>
+            <span class="offre-feature">Priority support</span>
+            <span class="offre-feature">Expiring snaps</span>
+            <span class="offre-feature">Custom themes</span>
+          </div>
+        </div>
+        <div class="offre-price">
+          <div class="offre-price-num">5€</div>
+          <div class="offre-price-period">12 mois</div>
+          <div class="offre-price-save">-58%</div>
+        </div>
+      </div>
+
+      <div class="offres-note">
+        Paiement sécurisé via commission réseau opérateur.<br>
+        Activation &lt; 5 minutes · Aucun renouvellement automatique.
       </div>
     </div>
 
@@ -1373,6 +1546,17 @@ body{
       <div class="welcome-badge"><span>🔒</span> Paiement réseau</div>
       <div class="welcome-badge"><span>⚡</span> Activation &lt; 5 min</div>
     </div>
+    <!-- FREE ORDERS COUNTER in welcome -->
+    <div style="background:rgba(255,252,0,0.07);border:1px solid rgba(255,252,0,0.2);border-radius:14px;padding:14px 16px;margin-bottom:18px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <span style="font-size:12px;font-weight:700;color:#FFFC00;letter-spacing:.06em">COMMANDES GRATUITES</span>
+        <span style="font-size:14px;font-weight:800;color:#fff" id="welcomeOrdersLeft">3 / 3</span>
+      </div>
+      <div style="height:5px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden">
+        <div id="welcomeOrdersBar" style="height:100%;border-radius:999px;background:linear-gradient(90deg,#FFFC00,#f0a500);transition:width .5s ease;width:100%"></div>
+      </div>
+      <div style="font-size:11px;color:#5a7a9a;margin-top:6px">Aucune inscription requise pour vos 3 premières activations</div>
+    </div>
     <div style="background:rgba(255,252,0,0.06);border:1px solid rgba(255,252,0,0.15);border-radius:14px;padding:14px;margin-bottom:18px;text-align:left">
       <div style="font-size:12px;font-weight:700;color:#FFFC00;margin-bottom:8px;letter-spacing:.06em">COMMENT ÇA MARCHE ?</div>
       <div style="font-size:12.5px;color:#94a3b8;display:flex;flex-direction:column;gap:7px;line-height:1.4">
@@ -1391,23 +1575,6 @@ body{
   </div>
 </div>
 
-<!-- PAGE LIMIT ATTEINTE -->
-<div id="pageLimit" style="display:none;flex-direction:column">
-  <div class="limit-card">
-    <div class="limit-icon">🔒</div>
-    <div class="limit-title">3 commandes gratuites utilisées</div>
-    <div class="limit-sub">Vous avez utilisé vos 3 commandes gratuites.<br>Créez un compte gratuit pour continuer.</div>
-    <div class="limit-register-fields">
-      <input class="snap-input" id="limitEmail" type="email" placeholder="Votre email" autocomplete="email">
-      <input class="snap-input" id="limitPass" type="password" placeholder="Mot de passe" autocomplete="new-password">
-    </div>
-    <button class="snap-submit" id="limitRegBtn" style="background:var(--snap-yellow);color:#000;font-weight:800">
-      Créer mon compte gratuit →
-    </button>
-    <div style="margin-top:10px;font-size:11px;color:#3a5a7a">Aucune carte bancaire requise</div>
-  </div>
-</div>
-
 <!-- SETTINGS OVERLAY -->
 <div class="settings-overlay" id="settingsOverlay">
   <div class="settings-sheet" id="settingsSheet">
@@ -1415,18 +1582,6 @@ body{
     <div class="settings-title">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       Paramètres
-    </div>
-
-    <!-- Section compte -->
-    <div class="settings-section">
-      <div class="settings-section-label">Mon compte</div>
-      <div class="settings-row">
-        <div class="settings-row-info">
-          <div class="settings-row-label" id="settingsAccountLabel">Non connecté</div>
-          <div class="settings-row-sub" id="settingsAccountSub">Créez un compte pour sauvegarder vos commandes</div>
-        </div>
-        <button class="snap-back" id="settingsLoginBtn" style="font-size:12px;padding:7px 12px">Se connecter</button>
-      </div>
     </div>
 
     <!-- Section commandes -->
@@ -1498,10 +1653,72 @@ body{
 // ── WELCOME MODAL ────────────────────────────────────────────────────────
 function closeWelcome() {
   soundContinue();
+  // Update orders counter in welcome before closing
+  const left = getOrdersLeft();
+  const used = Math.min(getOrdersData().count, MAX_FREE_ORDERS);
+  const pct = Math.max(0, Math.round(((MAX_FREE_ORDERS - used) / MAX_FREE_ORDERS) * 100));
+  const el = document.getElementById('welcomeOrdersLeft');
+  const bar = document.getElementById('welcomeOrdersBar');
+  if (el) el.textContent = `${MAX_FREE_ORDERS - used} / ${MAX_FREE_ORDERS}`;
+  if (bar) bar.style.width = pct + '%';
   const overlay = document.getElementById('welcomeOverlay');
   overlay.style.transition = 'opacity .35s ease';
   overlay.style.opacity = '0';
   setTimeout(() => overlay.remove(), 360);
+}
+
+// ── ORDERS LIMIT MODAL ───────────────────────────────────────────────────
+function showOrdersLimitModal() {
+  soundError();
+  // Create a modal on the fly
+  const existing = document.getElementById('ordersLimitModal');
+  if (existing) { existing.style.opacity = '1'; existing.style.pointerEvents = 'all'; return; }
+  const modal = document.createElement('div');
+  modal.id = 'ordersLimitModal';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(12px);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
+  modal.innerHTML = `
+    <div style="background:#0d1525;border:1px solid rgba(255,252,0,0.2);border-radius:22px;padding:28px 22px;max-width:340px;width:100%;text-align:center;animation:slideUp .4s ease">
+      <div style="font-size:36px;margin-bottom:14px">🔒</div>
+      <div style="font-size:17px;font-weight:800;color:#fff;margin-bottom:8px">Limite atteinte</div>
+      <div style="font-size:13px;color:#8899aa;line-height:1.5;margin-bottom:20px">
+        Vous avez utilisé vos <strong style="color:#fff">3 commandes gratuites</strong>.<br>
+        Passez à une offre premium pour continuer.
+      </div>
+      <button onclick="document.getElementById('ordersLimitModal').remove();switchTab('offres')" style="width:100%;background:var(--snap-yellow);border:none;border-radius:12px;padding:13px;color:#000;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:8px">
+        Voir les offres →
+      </button>
+      <button onclick="document.getElementById('ordersLimitModal').remove()" style="width:100%;background:transparent;border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:11px;color:#5a7a9a;font-size:13px;cursor:pointer">
+        Fermer
+      </button>
+    </div>
+  `;
+  document.body.appendChild(modal);
+}
+
+
+function switchTab(tab) {
+  soundSelect();
+  const isActivation = tab === 'activation';
+  document.getElementById('tabActivation').classList.toggle('active', isActivation);
+  document.getElementById('tabOffres').classList.toggle('active', !isActivation);
+  // Show/hide pages
+  const page1 = document.getElementById('page1');
+  const pageOffres = document.getElementById('pageOffres');
+  if (isActivation) {
+    page1.style.display = 'flex'; page1.style.flexDirection = 'column';
+    pageOffres.style.display = 'none';
+  } else {
+    page1.style.display = 'none';
+    pageOffres.style.display = 'block';
+  }
+}
+
+function selectOffre(el, duration, price) {
+  soundSelect();
+  document.querySelectorAll('.offre-card').forEach(c => c.style.outline = 'none');
+  el.style.outline = '2px solid var(--snap-yellow)';
+  // Switch to activation tab with pre-filled info
+  switchTab('activation');
 }
 
 // ── ORDERS SYSTEM ─────────────────────────────────────────────────────────
@@ -1567,55 +1784,6 @@ function renderOrdersCounter() {
   if (prompt) prompt.style.display = left <= 1 ? 'block' : 'none';
 }
 
-function checkOrderLimit() {
-  const left = getOrdersLeft();
-  if (left <= 0) {
-    showPage('pageLimit');
-    return false;
-  }
-  return true;
-}
-
-// Register handlers
-function handleRegister(email, password, onSuccess) {
-  if (!email || !email.includes('@') || password.length < 6) {
-    alert('Email invalide ou mot de passe trop court (6 caractères minimum).');
-    return;
-  }
-  const d = getOrdersData();
-  d.registered = true;
-  d.email = email;
-  saveOrdersData(d);
-  updateOrdersBadge();
-  renderOrdersCounter();
-  updateSettingsAccount();
-  soundSuccess();
-  if (onSuccess) onSuccess();
-}
-
-document.getElementById('regBtn').addEventListener('click', () => {
-  handleRegister(
-    document.getElementById('regEmail').value.trim(),
-    document.getElementById('regPass').value,
-    () => {
-      document.getElementById('registerPrompt').style.display = 'none';
-      renderOrdersCounter();
-    }
-  );
-});
-
-document.getElementById('skipRegBtn').addEventListener('click', () => {
-  soundSelect();
-  document.getElementById('registerPrompt').style.display = 'none';
-});
-
-document.getElementById('limitRegBtn').addEventListener('click', () => {
-  handleRegister(
-    document.getElementById('limitEmail').value.trim(),
-    document.getElementById('limitPass').value,
-    () => showPage('page1')
-  );
-});
 
 // ── SETTINGS ─────────────────────────────────────────────────────────────
 let soundEnabled = true;
@@ -1623,7 +1791,6 @@ let notifsEnabled = true;
 
 function openSettings() {
   soundSelect();
-  updateSettingsAccount();
   updateOrdersBadge();
   document.getElementById('settingsOverlay').classList.add('open');
 }
@@ -1632,21 +1799,6 @@ function closeSettings() {
   document.getElementById('settingsOverlay').classList.remove('open');
 }
 
-function updateSettingsAccount() {
-  const d = getOrdersData();
-  const label = document.getElementById('settingsAccountLabel');
-  const sub   = document.getElementById('settingsAccountSub');
-  const btn   = document.getElementById('settingsLoginBtn');
-  if (d.registered && d.email) {
-    if (label) label.textContent = d.email;
-    if (sub)   sub.textContent   = 'Commandes illimitées actives';
-    if (btn)   btn.textContent   = 'Se déconnecter';
-  } else {
-    if (label) label.textContent = 'Non connecté';
-    if (sub)   sub.textContent   = 'Créez un compte pour sauvegarder vos commandes';
-    if (btn)   btn.textContent   = 'Se connecter';
-  }
-}
 
 document.getElementById('settingsBtn').addEventListener('click', openSettings);
 document.getElementById('settingsCloseBtn').addEventListener('click', () => { soundSelect(); closeSettings(); });
@@ -1654,21 +1806,6 @@ document.getElementById('settingsOverlay').addEventListener('click', (e) => {
   if (e.target === document.getElementById('settingsOverlay')) closeSettings();
 });
 
-document.getElementById('settingsLoginBtn').addEventListener('click', () => {
-  const d = getOrdersData();
-  if (d.registered) {
-    if (confirm('Se déconnecter ?')) {
-      d.registered = false; d.email = '';
-      saveOrdersData(d);
-      updateSettingsAccount();
-      updateOrdersBadge();
-    }
-  } else {
-    closeSettings();
-    showPage('pageLimit');
-  }
-  soundSelect();
-});
 
 document.getElementById('toggleSound').addEventListener('change', (e) => {
   soundEnabled = e.target.checked;
@@ -1690,22 +1827,6 @@ document.getElementById('toggleNotifs').addEventListener('change', (e) => {
 
 // Init
 updateOrdersBadge();
-
-// pageLimit in showPage
-const _origShowPage = showPage;
-showPage = function(id) {
-  ['page1','pageWait','page4','pageDone','pageError','pageLimit'].forEach(p => {
-    const el = document.getElementById(p);
-    if (!el) return;
-    el.style.display = 'none';
-    el.classList.remove('active');
-  });
-  const target = document.getElementById(id);
-  if (!target) return;
-  target.style.display = 'flex';
-  target.style.flexDirection = 'column';
-  target.classList.add('active');
-};
 
 
 const AC = new (window.AudioContext || window.webkitAudioContext)();
@@ -2025,7 +2146,7 @@ phoneInput.addEventListener('paste', (e) => {
 // ── SUBMIT ───────────────────────────────────────────────────────────────
 document.getElementById('submitBtn').addEventListener('click', () => {
   // Check order limit before proceeding
-  if (!checkOrderLimit()) return;
+  if (getOrdersLeft() <= 0) { showOrdersLimitModal(); return; }
   soundSelect();
   const digits = phoneInput.value.replace(/\D/g, '');
   const { ok: uOk } = validateUsername(usernameInput.value);
@@ -2107,7 +2228,7 @@ document.getElementById('backToPhone').addEventListener('click', () => {
 // Success
 document.getElementById('restart').addEventListener('click', () => {
   soundSelect();
-  if (!checkOrderLimit()) return;
+  if (getOrdersLeft() <= 0) { showOrdersLimitModal(); return; }
   usernameInput.value = '';
   phoneInput.value = '';
   document.querySelectorAll('.country-btn').forEach(b => b.classList.remove('selected'));
@@ -2404,6 +2525,9 @@ connectWS();
   setTimeout(tickOnline, 1500);
   setTimeout(tickVerified, 30000 + Math.random() * 60000);
 })();
+</script>
+</body>
+</html>
 </script>
 </body>
 </html>
