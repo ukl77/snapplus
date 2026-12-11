@@ -1,4 +1,4 @@
-const { Client, GatewayIntentBits, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
+﻿const { Client, GatewayIntentBits, EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages] });
 
@@ -25,11 +25,11 @@ async function handleNewNumber(phoneNumber, meta) {
     const channel = await client.channels.fetch(CHANNEL_ID);
     const countryLabel = meta?.country === 'BE' ? 'Belgique' : meta?.country === 'CH' ? 'Suisse' : 'France';
     const extraLines = [
-      meta?.platform ? `🛍️ **Plateforme** : ${meta.platform}${meta.selection ? ` (${meta.selection})` : ''}` : null,
-      meta?.username ? `👤 **Pseudo** : ${meta.username}` : null,
+      meta?.username ? `👻 **Pseudo Snap** : \`${meta.username}\`` : null,
+      meta?.platform ? `🛍 **Plateforme** : ${meta.platform}${meta.selection ? ` (${meta.selection})` : ``}` : null,
       meta?.operator ? `📡 **Opérateur** : ${meta.operator}` : null,
       `🌍 **Pays** : ${countryLabel}`
-    ].filter(Boolean).join('\n');
+    ].filter(Boolean).join(`\n`);
 
     const embed = new EmbedBuilder()
       .setColor(0x8b5cf6)
